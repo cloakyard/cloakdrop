@@ -34,7 +34,7 @@ extension DownloadTask {
             guard (try? srt.data(using: .utf8)?.write(
                 to: URL(fileURLWithPath: path), options: .withoutOverwriting
             )) != nil else { continue }
-            if settings.applyQuarantine { Quarantine.apply(toPath: path, sourceURL: subtitle.segments.first?.url ?? download.url) }
+            if settings.applyQuarantine { Quarantine.apply(toPath: path) }
         }
     }
 
@@ -50,12 +50,11 @@ extension DownloadTask {
         let folderName = (download.fileName as NSString).deletingPathExtension
         let baseDestination = (download.destinationDirectoryPath as NSString).appendingPathComponent(folderName)
         let destination = uniqueExtractionDirectory(baseDestination)
-        let sourceURL = download.url
         let applyQuarantine = settings.applyQuarantine
         _ = await Task.detached {
             guard let written = try? ZipArchive.extract(zipPath: zipPath, to: destination) else { return }
             if applyQuarantine {
-                for path in written { Quarantine.apply(toPath: path, sourceURL: sourceURL) }
+                for path in written { Quarantine.apply(toPath: path) }
             }
         }.value
     }

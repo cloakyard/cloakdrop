@@ -519,10 +519,10 @@ struct MediaTransferTests {
     @Test("uniqueMediaFileName de-collides against the catalog so a re-grab can't overwrite")
     func mediaFileNameDeCollision() {
         let dir = FileManager.default.temporaryDirectory.path
-        #expect(DownloadManager.uniqueMediaFileName("Talk.mp4", inDirectory: dir, takenNames: []) == "Talk.mp4")
-        #expect(DownloadManager.uniqueMediaFileName("Talk.mp4", inDirectory: dir, takenNames: ["Talk.mp4"]) == "Talk (2).mp4")
-        #expect(DownloadManager.uniqueMediaFileName(
-            "Talk.mp4", inDirectory: dir, takenNames: ["Talk.mp4", "Talk (2).mp4"]) == "Talk (3).mp4")
+        #expect(DownloadManager.uniqueFileName("Talk.mp4", inDirectories: [dir], takenNames: []) == "Talk.mp4")
+        #expect(DownloadManager.uniqueFileName("Talk.mp4", inDirectories: [dir], takenNames: ["Talk.mp4"]) == "Talk (2).mp4")
+        #expect(DownloadManager.uniqueFileName(
+            "Talk.mp4", inDirectories: [dir], takenNames: ["Talk.mp4", "Talk (2).mp4"]) == "Talk (3).mp4")
     }
 
     @Test("addMedia treats an extensionless suggested name as a title stem and appends the plan's container")

@@ -101,17 +101,9 @@ public extension DownloadManager {
     }
 
     /// De-collide an output name against names already allocated in the catalog (including in-progress
-    /// transfers) and existing final entries in the destination folder (`name (2).ext`). The manager
+    /// transfers) and existing final entries in every possible destination folder (`name (2).ext`). The manager
     /// calls this and inserts the resulting record without an intervening `await`, so two concurrent
     /// adds cannot reserve the same final or staging path.
-    internal static func uniqueFileName(
-        _ fileName: String, inDirectory directory: String, takenNames: Set<String>
-    ) -> String {
-        uniqueFileName(fileName, inDirectories: [directory], takenNames: takenNames)
-    }
-
-    /// Multi-folder form used when auto-categorization means staging and publication live in
-    /// different directories. A name is reserved only when it is free in every possible location.
     internal static func uniqueFileName(
         _ fileName: String, inDirectories directories: [String], takenNames: Set<String>
     ) -> String {
@@ -139,14 +131,6 @@ public extension DownloadManager {
             let candidate = ext.isEmpty ? "\(base)-\(token)" : "\(base)-\(token).\(ext)"
             if !taken(candidate) { return candidate }
         }
-    }
-
-    /// Compatibility spelling for existing media-focused callers/tests. File and media downloads now
-    /// share the same allocator so their staging paths cannot collide either.
-    internal static func uniqueMediaFileName(
-        _ fileName: String, inDirectory directory: String, takenNames: Set<String>
-    ) -> String {
-        uniqueFileName(fileName, inDirectory: directory, takenNames: takenNames)
     }
 
     /// The container extension a media grab's output starts with: fMP4 (has an init segment) →

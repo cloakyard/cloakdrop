@@ -264,11 +264,7 @@ extension DownloadTask {
         try? FileManager.default.removeItem(atPath: partDir)
 
         if settings.applyQuarantine {
-            Quarantine.apply(
-                toPath: download.destinationFilePath,
-                sourceURL: download.url,
-                originURL: download.requestHeaders["Referer"].flatMap(URL.init(string:))
-            )
+            Quarantine.apply(toPath: download.destinationFilePath)
         }
         await writeSubtitleSidecars(plan.subtitles ?? [], headers: download.requestHeaders)
         download.totalBytes = fileSize(download.destinationFilePath)

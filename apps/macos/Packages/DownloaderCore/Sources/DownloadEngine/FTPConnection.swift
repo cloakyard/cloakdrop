@@ -13,7 +13,6 @@ actor FTPControlConnection {
     private let connection: NWConnection
     private let host: String
     private let queue: DispatchQueue
-    private let secure: Bool
     private let opTimeout: Duration
     private var buffer = Data()
     /// A well-behaved server frames a reply in far less than this; a larger unframed buffer means a
@@ -23,7 +22,6 @@ actor FTPControlConnection {
     init(host: String, port: UInt16, secure: Bool, queue: DispatchQueue, timeout: Duration = .seconds(30)) {
         self.host = host
         self.queue = queue
-        self.secure = secure
         self.opTimeout = timeout
         let params: NWParameters = secure ? .tls : .tcp
         self.connection = NWConnection(host: NWEndpoint.Host(host),

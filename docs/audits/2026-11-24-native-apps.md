@@ -32,3 +32,13 @@ The three Swift package test executables passed. Ran the opt-in media case separ
 The installed 20261118.6 app found 20261124.1 through a temporary loopback feed signed using the established production Sparkle key. Install Update and Install and Relaunch downloaded the signed archive and replaced the app in Applications. The relaunched binary matched the candidate code hash, and its deep strict code-signature verification passed. A fresh normal launch checked the configured public feed and displayed “You’re up to date!”
 
 The production feed still advertised 20261118.6. Verified the feed bytes against source and the Ed25519 signatures on both the downloaded feed and the entire public ZIP. The new DMG matched the installed app across 456 bundle entries. DMG SHA-256 was f4654b94f8909e0a036aa91577b9f4eebed33aac2c3a2476f209e2bb09a31c0a. Developer ID, notarization and provisioned Share Extension handoff require separate verification.
+
+## Follow-up source audit
+
+Compared the Xcode and SwiftPM compiler indexes with the tracked sources. All 278 app, extension, package and test Swift files had target membership. Reviewed Periphery 3.8.0 findings with and without test targets, including WebKit and Services selectors, SwiftUI bindings and public package interfaces. All five asset sets matched their file manifests.
+
+Removed two internal filename-allocation wrappers, unused quarantine arguments and redundant FTP state. The filename tests now call the allocator used by live downloads. The passive FTP fixture retained its listener and server after a transfer. The regression test failed before the fix and passed after it. Both EPSV and PASV use the same listener setup and release path.
+
+Removed seven obsolete catalog keys after checking current Swift source and compiler-extracted UI strings. The remaining 539 entries passed translation and placeholder validation across ten languages. The compiler also extracted active strings outside the catalog, including offline game controls and download settings. These still fall back to English in translated interfaces.
+
+The Debug and Release builds, strict SwiftLint, deep signature verification and all three package test targets passed. Ran the opt-in media test separately against a loopback HLS fixture. It verified the packaged MP4, 14 video packets, 62 audio packets and a full decode. An initial bare MP4 HTML source supplied insufficient format metadata for the compatible-MP4 route. This source audit followed the installation recorded above.

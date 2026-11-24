@@ -53,8 +53,12 @@ final class LoopbackFTPServer: @unchecked Sendable {
     private final class Session: @unchecked Sendable {
         var restOffset: Int = 0
         var dataListener: NWListener?
-        var dataPort: UInt16 = 0
         var pendingData: NWConnection?
+
+        deinit {
+            dataListener?.cancel()
+            pendingData?.cancel()
+        }
     }
 
     private func handleControl(_ connection: NWConnection) {
@@ -98,48 +102,38 @@ final class LoopbackFTPServer: @unchecked Sendable {
                 send(connection, "502 REST not supported\r\n")
             }
         case "EPSV":
-            if supportsEPSV { openPassive(connection, session: session) }
+            if supportsEPSV { openPassive(connection, session: session, extended: true) }
             else { send(connection, "502 EPSV unsupported\r\n") }
-        case "PASV": openPassivePASV(connection, session: session)
+        case "PASV": openPassive(connection, session: session, extended: false)
         case "RETR": retrieve(connection, session: session)
         case "QUIT": send(connection, "221 Bye\r\n"); connection.cancel()
         default: send(connection, "200 OK\r\n")
         }
     }
 
-    private func makeDataListener(_ session: Session) -> NWListener? {
+    private func openPassive(_ control: NWConnection, session: Session, extended: Bool) {
         let params = NWParameters.tcp
         params.allowLocalEndpointReuse = true
-        guard let listener = try? NWListener(using: params) else { return nil }
+        guard let listener = try? NWListener(using: params) else { send(control, "500 No data\r\n"); return }
+        session.dataListener?.cancel()
         session.dataListener = listener
-        listener.newConnectionHandler = { connection in connection.start(queue: self.queue) ; session.pendingData = connection }
+        listener.newConnectionHandler = { [weak session, weak listener, queue] data in
+            guard let session, let listener, session.dataListener === listener else { data.cancel(); return }
+            data.start(queue: queue)
+            session.pendingData = data
+            listener.cancel()
+            session.dataListener = nil
+        }
+        listener.stateUpdateHandler = { [weak self, weak listener] state in
+            guard case .ready = state, let port = listener?.port?.rawValue else { return }
+            if extended {
+                self?.send(control, "229 Entering Extended Passive Mode (|||\(port)|)\r\n")
+            } else {
+                // A mismatched address exercises PASV fallback to the control host behind NAT.
+                self?.send(control, "227 Entering Passive Mode (192,0,2,1,\(port / 256),\(port % 256))\r\n")
+            }
+        }
         listener.start(queue: queue)
-        return listener
-    }
-
-    private func openPassive(_ connection: NWConnection, session: Session) {
-        guard let listener = makeDataListener(session) else { send(connection, "500 No data\r\n"); return }
-        waitForPort(listener) { [weak self] port in
-            session.dataPort = port
-            self?.send(connection, "229 Entering Extended Passive Mode (|||\(port)|)\r\n")
-        }
-    }
-
-    private func openPassivePASV(_ connection: NWConnection, session: Session) {
-        guard let listener = makeDataListener(session) else { send(connection, "500 No data\r\n"); return }
-        waitForPort(listener) { [weak self] port in
-            session.dataPort = port
-            let p1 = port / 256, p2 = port % 256
-            // A mismatched private address models a server behind NAT. The client must use the
-            // control host, regardless of the address a PASV response advertises.
-            self?.send(connection, "227 Entering Passive Mode (192,0,2,1,\(p1),\(p2))\r\n")
-        }
-    }
-
-    private func waitForPort(_ listener: NWListener, _ completion: @escaping @Sendable (UInt16) -> Void) {
-        listener.stateUpdateHandler = { state in
-            if case .ready = state { completion(listener.port?.rawValue ?? 0) }
-        }
     }
 
     private func retrieve(_ connection: NWConnection, session: Session) {

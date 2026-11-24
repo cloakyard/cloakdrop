@@ -60,9 +60,7 @@ extension DownloadTask {
 
         // Stamp it like a browser download so Gatekeeper vets it on first open.
         if settings.applyQuarantine {
-            Quarantine.apply(toPath: download.destinationFilePath,
-                             sourceURL: download.url,
-                             originURL: download.requestHeaders["Referer"].flatMap(URL.init(string:)))
+            Quarantine.apply(toPath: download.destinationFilePath)
         }
 
         // Extract only AFTER integrity is established — never unpack an archive whose checksum failed.

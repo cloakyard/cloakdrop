@@ -6,6 +6,25 @@ import Testing
 
 @Suite("FTP client (loopback server)")
 struct FTPClientIntegrationTests {
+    @Test("A passive transfer releases its loopback server")
+    func releasesPassiveServer() async throws {
+        weak var previous: LoopbackFTPServer?
+        do {
+            let payload = Data([1, 2, 3])
+            let server = try LoopbackFTPServer(payload: payload)
+            previous = server
+            try await server.start()
+            defer { server.stop() }
+            let (_, stream) = try await FTPClient().stream(HTTPDownloadRequest(url: server.baseURL))
+            #expect(try await collect(stream) == payload)
+        }
+        let deadline = ContinuousClock.now + .seconds(2)
+        while previous != nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(previous == nil)
+    }
+
     @Test("PASV falls back through the control host when the server advertises another address")
     func passiveNATFallback() async throws {
         let payload = Data(repeating: 7, count: 4_096)

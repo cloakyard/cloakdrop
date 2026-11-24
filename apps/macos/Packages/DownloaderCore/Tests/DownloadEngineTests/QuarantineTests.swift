@@ -19,18 +19,15 @@ struct QuarantineTests {
         defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
 
         // Not quarantined until we stamp it.
-        #expect(Quarantine.isQuarantined(path: file.path) == false)
+        let attribute = "com.apple.quarantine"
+        #expect(getxattr(file.path, attribute, nil, 0, 0, 0) == -1)
 
-        Quarantine.apply(toPath: file.path,
-                         sourceURL: URL(string: "https://example.com/download.bin"),
-                         originURL: URL(string: "https://example.com/page"))
-
-        #expect(Quarantine.isQuarantined(path: file.path) == true)
+        Quarantine.apply(toPath: file.path)
 
         // The value carries CloakDrop as the agent and is not "user-approved" (flags start 0001,
         // without the 0x40 bit), so Gatekeeper still vets it on first open.
         var buffer = [CChar](repeating: 0, count: 256)
-        let length = getxattr(file.path, Quarantine.attributeName, &buffer, buffer.count, 0, 0)
+        let length = getxattr(file.path, attribute, &buffer, buffer.count, 0, 0)
         try #require(length > 0)
         let value = try #require(buffer.withUnsafeBytes { raw in
             String(bytes: raw.prefix(length), encoding: .utf8)
