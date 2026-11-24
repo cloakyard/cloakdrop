@@ -28,11 +28,11 @@
 set -euo pipefail
 
 # --- Pinned release ----------------------------------------------------------------------------
-YTDLP_VERSION="2026.10.26"
+YTDLP_VERSION="2026.11.23"
 YTDLP_URL="https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp_macos.zip"
 # SHA-256 of the official yt-dlp_macos.zip (onedir) for the pinned version. Cross-check against the
 # release's SHA2-256SUMS before trusting a bump. Set YTDLP_SHA256="" to print the hash and stop.
-YTDLP_SHA256="${YTDLP_SHA256-20d98fa608998eff87d1d35a6e9fb65e4b874639a6cc89addc19da3becde3ef1}"
+YTDLP_SHA256="${YTDLP_SHA256-43fc87fc581f64b48c366ce20b9cacb9c2949cc1ac4b9eca56fe25ac52dbb63b}"
 
 # --- Paths -------------------------------------------------------------------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

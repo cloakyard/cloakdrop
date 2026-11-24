@@ -11,7 +11,7 @@ scripts/fetch-ytdlp.sh
 ```
 
 The [fetch script](../../scripts/fetch-ytdlp.sh) is the source of truth for the version, official
-release URL, and SHA-256. It currently vendors **yt-dlp 2026.10.26** from `yt-dlp_macos.zip`.
+release URL, and SHA-256. It currently vendors **yt-dlp 2026.11.23** from `yt-dlp_macos.zip`.
 The resulting executable, `_internal/` runtime, and `build/` cache are git-ignored.
 
 ## Runtime and isolation
@@ -90,3 +90,5 @@ ID identity or Apple notarization. Locally signed builds are not notarized; see 
 [security policy](../../../../SECURITY.md).
 
 For [RC 3](../../../../docs/releases/v1.0.0-rc.3.md), the maintainer reconfirmed the exception for the complete official yt-dlp 2026.10.26 runtime on 18 November 2026.
+
+The [24 November native audit](../../../../docs/audits/2026-11-24-native-apps.md) records the signed 2026.11.23 archive and the maintainer's decision to retain its Python 3.14.7, OpenSSL 3.5.7, SQLite 3.50.4 and certifi 2026.10.23. It includes the corresponding upstream versions and the media round-trip check.
