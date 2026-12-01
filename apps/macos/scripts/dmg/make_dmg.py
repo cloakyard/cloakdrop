@@ -54,7 +54,7 @@ def main():
             "default_view": "icon-view", "include_icon_view_settings": True,
             "include_list_view_settings": False,
         }, lookForHiDPI=False)
-        validate(candidate, app)
+        validate(candidate, app, staged_guide=guide)
         # Same-filesystem link is atomic and fails if another invocation published this path.
         os.link(candidate, output)
     print(f"Created {output}.")

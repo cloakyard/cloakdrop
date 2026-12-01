@@ -118,13 +118,7 @@ The [December 2026 verification record](../docs/air/evidence/app-icons-2026-12-0
 
 ## Installer artwork
 
-[`background.swift`](../apps/macos/scripts/dmg/background.swift) is the editable Air
-installer background; `background.png` beside it is the generated preview. The DMG
-script renders it at 1520×1140 pixels and 144 dpi for Finder's 760×570-point window.
-Finder supplies the actual app, Applications and guide icons. Preserve their
-centres at (204,282), (556,282) and (380,464), respectively. The static canvas uses
-the canonical light palette; native app appearance remains unchanged. Review the
-mounted installer, since the preview PNG alone cannot show icon/label collisions.
+The editable [Air installer background](../apps/macos/scripts/dmg/background.swift) draws the family masthead, installation instructions and a graphite drag arrow. The adjacent `background.png` is the 1520×1140-pixel, 144-dpi export for Finder’s 760×570-point canvas. Finder places the app, Applications shortcut and guide at (204,282), (556,282) and (380,464). The plain-text guide displays a graphite question mark on the shared [folded-paper help icon](../apps/macos/scripts/dmg/install-guide.svg). Review the mounted window to check the icons and their labels against the background.
 
 The sidebar uses 44- and 88-pixel renditions of the 44-point product icon for standard and Retina displays. Regenerate its light and dark artwork from the repository root with `apps/macos/scripts/export-sidebar-icon.sh apps/macos/App/Resources/AppIcon.icon`. The exporter downsamples a 1024-pixel Icon Composer render of each appearance.
 

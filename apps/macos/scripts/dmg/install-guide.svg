@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Cloakyard installation help</title>
+  <defs>
+    <linearGradient id="paper" x1="0.16" y1="0" x2="0.72" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.60" stop-color="#FBFCFD"/>
+      <stop offset="1" stop-color="#F0F2F6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2="0.8" y2="0.2">
+      <stop stop-color="#D7DCE4"/>
+      <stop offset="1" stop-color="#F0F2F6"/>
+    </linearGradient>
+  </defs>
+  <path fill="#202329" opacity=".085" transform="translate(0 1.8)"
+        d="M33 14h42q2.8 0 4.8 2L99 35.2q2 2 2 4.8v67q0 6-6 6H33q-6 0-6-6V20q0-6 6-6Z"/>
+  <path fill="url(#paper)" stroke="#9099A6" stroke-width="1.4" stroke-linejoin="round"
+        d="M33 14h42q2.8 0 4.8 2L99 35.2q2 2 2 4.8v67q0 6-6 6H33q-6 0-6-6V20q0-6 6-6Z"/>
+  <path fill="url(#fold)" stroke="#A8B0BB" stroke-width="1.1" stroke-linejoin="round"
+        d="M77.9 15.3V33q0 4.6 4.6 4.6h17.8Z"/>
+  <path fill="none" stroke="#363D48" stroke-width="6.2" stroke-linecap="round"
+        d="M50.8 48.8C51.5 42.4 56.8 38.4 63.8 38.4c7.3 0 12.6 4.2 12.6 10.5 0 5.2-2.9 8-8.3 11.6-4.1 2.7-5.6 5-5.6 8.9"/>
+  <circle cx="62.5" cy="79.2" r="3.7" fill="#363D48"/>
+  <path fill="none" stroke="#818A96" stroke-width="2.5" stroke-linecap="round"
+        d="M48 91h32M53 98h22"/>
+</svg>

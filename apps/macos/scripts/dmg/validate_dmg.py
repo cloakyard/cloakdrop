@@ -80,7 +80,19 @@ def inventory(root):
     return result
 
 
-def validate(dmg, source):
+def check_guide(guide, staged_guide=None):
+    require(guide.read_bytes() == (HERE / "ReadMe.txt").read_bytes(), "Install guide differs from source.")
+    metadata = bytes.fromhex(run("/usr/bin/xattr", "-px", "com.apple.FinderInfo", guide).decode())
+    require(len(metadata) >= 10 and int.from_bytes(metadata[8:10], "big") & 0x0400,
+            "Finder does not advertise a custom guide icon.")
+    fork = Path("..namedfork/rsrc")
+    require((guide / fork).stat().st_size > 0, "Install guide has no icon resource fork.")
+    if staged_guide is not None:
+        require(digest(guide / fork) == digest(staged_guide / fork),
+                "Installer did not preserve the staged guide icon.")
+
+
+def validate(dmg, source, staged_guide=None):
     run("/usr/bin/hdiutil", "verify", dmg)
     image = plistlib.loads(run("/usr/bin/hdiutil", "imageinfo", "-plist", dmg))
     require(image["Format"] == "UDZO", "Installer is not compressed read-only UDZO.")
@@ -96,8 +108,7 @@ def validate(dmg, source):
             require(inventory(app) == inventory(source), "Packaged app differs from the verified source.")
             require((mount / "Applications").is_symlink() and os.readlink(mount / "Applications") == "/Applications",
                     "Applications link has the wrong target.")
-            require((mount / "Install Guide.txt").read_bytes() == (HERE / "ReadMe.txt").read_bytes(),
-                    "Install guide differs from source.")
+            check_guide(mount / "Install Guide.txt", staged_guide)
             require(digest(mount / ".background.png") == digest(BACKGROUND),
                     "Installer background differs from the reviewed artwork.")
             require(digest(mount / ".VolumeIcon.icns") == digest(app / "Contents/Resources" / ICON),

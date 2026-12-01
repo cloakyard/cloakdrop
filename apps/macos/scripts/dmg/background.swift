@@ -2,7 +2,7 @@
 //
 // The artwork is authored in the Finder window's 760x570-point content area and rasterized at
 // 2x. Finder overlays the real app, Applications, and Install Guide icons, so this file
-// only draws the open Air composition, instructions, horizon and directional cue.
+// only draws the open Air composition, instructions and directional cue.
 //
 //   swift background.swift <out.png>
 
@@ -45,7 +45,6 @@ let ink = hex("#202329")
 let secondary = hex("#525B68")
 let muted = hex("#646B76")
 let line = hex("#E1E5EB")
-let accent = hex("#285AD7")
 
 func text(_ string: String, size: CGFloat, weight: NSFont.Weight = .regular,
           color: NSColor, x: CGFloat, y: CGFloat, centered: Bool = false,
@@ -64,7 +63,7 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     page.setFill()
     NSRect(x: 0, y: 0, width: W, height: H).fill()
 
-    // Keep the original mark, with the family's quiet single-colour wordmark.
+    // Draw the fixed light family mark alongside the single-colour wordmark.
     mark.draw(in: NSRect(x: 40, y: 28, width: 36, height: 36))
     text("Cloakyard", size: 18, weight: .medium, color: ink, x: 86, y: 46, tracking: -0.5)
     text("Apple silicon · macOS \(installer.minimumOS)+", size: 12, color: secondary,
@@ -74,25 +73,6 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
          x: W / 2, y: 116, centered: true, tracking: -1.25)
     text("Drag the app to Applications.", size: 19, color: secondary,
          x: W / 2, y: 155, centered: true, tracking: -0.2)
-
-    // Two soft offset planes echo the family horizon without competing with the real icons.
-    for offset in [CGFloat(0), 11] {
-        let horizon = NSBezierPath()
-        horizon.move(to: NSPoint(x: 96, y: 207 + offset))
-        horizon.curve(to: NSPoint(x: 664, y: 207 - offset / 2),
-                      controlPoint1: NSPoint(x: 278, y: 194 + offset / 3),
-                      controlPoint2: NSPoint(x: 472, y: 196 - offset / 2))
-        context.saveGraphicsState()
-        let glow = NSShadow()
-        glow.shadowColor = accent.withAlphaComponent(0.14)
-        glow.shadowBlurRadius = 6
-        glow.shadowOffset = .zero
-        glow.set()
-        accent.withAlphaComponent(0.16).setStroke()
-        horizon.lineWidth = 0.8
-        horizon.stroke()
-        context.restoreGraphicsState()
-    }
 
     // Finder overlays the actual 96pt icons at (204, 282) and (556, 282).
     // Keep the path between them open: no fake controls, slots or simulated progress.
@@ -113,12 +93,10 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     text("You can then eject this disk.", size: 13, color: secondary,
          x: W / 2, y: 390, centered: true)
 
-    // The real Install Guide icon is centred at (380, 464), with Finder's own label.
+    // Finder centers the document at (380, 464). The rule ends above its top edge.
     let divider = NSBezierPath()
-    divider.move(to: NSPoint(x: 48, y: 418))
-    divider.line(to: NSPoint(x: 276, y: 418))
-    divider.move(to: NSPoint(x: 484, y: 418))
-    divider.line(to: NSPoint(x: 712, y: 418))
+    divider.move(to: NSPoint(x: 48, y: 412))
+    divider.line(to: NSPoint(x: 712, y: 412))
     divider.lineWidth = 1
     line.setStroke()
     divider.stroke()
