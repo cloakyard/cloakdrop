@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Teal water volume</title>
+  <defs>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="65" cy="51" r="69">
+      <stop offset="0" stop-color="#224855" stop-opacity="0" />
+      <stop offset="0.54" stop-color="#224855" stop-opacity="0" />
+      <stop offset="0.85" stop-color="#1B3C4B" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#102E41" stop-opacity="0.48" />
+    </radialGradient>
+    <radialGradient id="round-light" gradientUnits="userSpaceOnUse" cx="43" cy="53" r="46">
+      <stop offset="0" stop-color="#CEE8E2" stop-opacity="0.46" />
+      <stop offset="0.58" stop-color="#B9E3DB" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#B9E3DB" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="water-body" gradientUnits="userSpaceOnUse" x1="35" y1="43" x2="88" y2="102">
+      <stop offset="0" stop-color="#81B3B9" stop-opacity="1" />
+      <stop offset="0.22" stop-color="#71A4AF" stop-opacity="1" />
+      <stop offset="0.56" stop-color="#6094A0" stop-opacity="1" />
+      <stop offset="0.8" stop-color="#588695" stop-opacity="1" />
+      <stop offset="1" stop-color="#4B7986" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+  <g id="water-volume">
+    <g fill="url(#water-body)">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+    <g fill="url(#round-light)">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+    <g fill="url(#depth)">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+  </g>
+</svg>

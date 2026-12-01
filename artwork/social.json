@@ -2,7 +2,7 @@
   "name": "CloakDrop",
   "url": "https://drop.cloakyard.com/",
   "dist": "apps/site/dist",
-  "logo": "assets/logo/cloakdrop-mark.svg",
+  "logo": "assets/logo/cloakdrop-mark-light.svg",
   "output": "assets/social/og.png",
   "artwork": ".drop-pixel, .drop-pixel-type",
   "headline": [
@@ -14,6 +14,6 @@
     "Parallel transfers. Saved progress."
   ],
   "artAlt": "Teal square pixels forming a file.",
-  "imageAlt": "CloakDrop — Your downloads. Under control. Teal square pixels forming a file.",
-  "imagePath": "/og.png?v=air-1.7.5"
+  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. Teal square pixels forming a file.",
+  "imagePath": "/og.png?v=air-icons-20261201"
 }

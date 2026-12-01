@@ -8,12 +8,12 @@ consumer at build time** rather than committed twice.
 ```
 assets/
 ├── logo/
-│   ├── cloakdrop.svg          # legacy flattened launcher artwork
-│   ├── cloakdrop-mark.svg     # canonical 64×64 circular web mark
-│   ├── favicon.svg            # circular mark with a favicon-specific title
-│   ├── macos-layers/          # editable 1024×1024 sources imported by Icon Composer
-│   ├── favicon.png            # circular web mark, 180×180
-│   └── apple-touch-icon.png   # circular web mark, 512×512
+│   ├── cloakdrop.svg             # adaptive square launcher
+│   ├── cloakdrop-mark.svg        # adaptive circular favicon
+│   ├── cloakdrop-mark-light.svg  # light web and social artwork
+│   ├── cloakdrop-mark-dark.svg   # dark web artwork
+│   ├── favicon.png               # 180×180 circular PNG fallback
+│   └── apple-touch-icon.png      # 512×512 opaque launcher
 ├── social/
 │   └── og.png                 # 1200×630 Open Graph / Twitter share card (rendered)
 └── screenshots/
@@ -104,30 +104,17 @@ can fan out to several destinations:
 
 ## Web mark and macOS app icon
 
-The website uses `logo/cloakdrop-mark.svg`, a circular `64 × 64` Cloakyard
-family mark. Its filled drop-shield and download arrow use the exact same paths
-as the macOS foreground layers; only the outer container differs. The web mark
-keeps the family circle, while macOS supplies its native launcher mask.
+The native launcher and web icons use the original drop-shield silhouette. The app's teal arrow passes through a pale aqua surface, widens with refraction and softens below the waterline. The tile uses Air's cool neutral surface in light and dark appearances.
 
-The macOS launcher source of truth is
-`apps/macos/App/Resources/AppIcon.icon`, a native Icon Composer document. Its
-background, drop-shield, and arrow come from `logo/macos-layers/`; Xcode applies the
-platform mask and compiles the layered Liquid Glass material for Default, Dark,
-and Mono appearances. The Dark rendition sets the shield to `#F5FAFC` and the arrow
-to `#17647D`, matching the native SVG layers. These explicit foreground colors
-keep Icon Composer’s dark material from turning the pale shield blue.
-`apps/macos/scripts/generate_app_icon.swift` uses Icon
-Composer's `ictool` to export the flattened `AboutAppIcon.imageset` copies and
-keep the conventional `AppIcon.appiconset` PNG fallbacks visually aligned:
+Edit the four foreground layers in [AppIcon.icon](../apps/macos/App/Resources/AppIcon.icon). Icon Composer provides macOS materials and the launcher mask. Regenerate the About and conventional app-icon PNGs with Xcode 27 from `apps/macos`:
 
-```bash
-cd apps/macos && swift scripts/generate_app_icon.swift    # needs Xcode 26.4+
+```sh
+swift scripts/generate_app_icon.swift
 ```
 
-When the shared pictogram changes, update the identical paths in
-`logo/cloakdrop-mark.svg`, `logo/favicon.svg`, `logo/macos-layers/`, and
-`AppIcon.icon`, then refresh the generated web and About artwork. Keep the web
-mark circular and let Icon Composer retain the native macOS shape.
+The website selects the fixed circular light and dark files through `picture` so a live appearance change also updates the logo. The SVG favicon and square launcher carry both appearances. `artwork/social.json` selects the light circle for the static card. From the repository root, run `node scripts/render-web-icons.mjs` to regenerate the favicon and touch PNGs with the Chrome and Puppeteer configuration used for [social previews](../docs/air/social-previews.md).
+
+The [December 2026 verification record](../docs/air/evidence/app-icons-2026-12-01/receipt.json) lists the checked web, social and native appearances.
 
 ## Installer artwork
 
@@ -141,4 +128,4 @@ mounted installer, since the preview PNG alone cannot show icon/label collisions
 
 The sidebar uses 44- and 88-pixel renditions of the 44-point product icon for standard and Retina displays. Regenerate its light and dark artwork from the repository root with `apps/macos/scripts/export-sidebar-icon.sh apps/macos/App/Resources/AppIcon.icon`. The exporter downsamples a 1024-pixel Icon Composer render of each appearance.
 
-Run `swift apps/macos/scripts/tests/IconPaletteRegression.swift` from the repository root to check the shield and arrow colors in every sidebar and About rendition. Pass square launcher exports or tightly cropped screenshots as additional arguments to check rendered output as well.
+Run `swift apps/macos/scripts/tests/IconPaletteRegression.swift` from the repository root to check the exposed arrow accent and the contrast of its submerged head in every sidebar and About rendition. Pass square launcher exports or tightly cropped screenshots as additional arguments to check rendered output as well.

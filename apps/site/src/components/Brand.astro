@@ -2,6 +2,9 @@
 import { site } from '../data/site';
 ---
 <a class="air-page-brand brand" href="/" aria-label={`${site.name} home`}>
-  <img src="/cloakdrop-mark.svg" class="air-page-mark" width="36" height="36" alt="" decoding="async" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/cloakdrop-mark-dark.svg" />
+    <img src="/cloakdrop-mark-light.svg" class="air-page-mark" width="36" height="36" alt="" decoding="async" />
+  </picture>
   <span translate="no">{site.name}</span>
 </a>

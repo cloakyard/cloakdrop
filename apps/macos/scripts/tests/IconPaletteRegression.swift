@@ -7,13 +7,40 @@ private func require(_ condition: Bool, _ message: String) {
     }
 }
 
-// Run with swift. Additional paths may be Icon Composer exports or square Retina
-// crops of the displayed icon. Both sampling points lie inside flat foreground areas.
-private func sample(_ image: NSBitmapImageRep, x: Double) -> [CGFloat] {
-    guard let color = image.colorAt(x: Int(x * Double(image.pixelsWide)), y: image.pixelsHigh / 2)?
-        .usingColorSpace(.sRGB) else { fatalError("Cannot sample artwork in sRGB") }
-    require(color.alphaComponent > 0.95, "Expected an opaque foreground pixel")
-    return [color.redComponent, color.greenComponent, color.blueComponent]
+private struct Samples {
+    let bitmap: NSBitmapImageRep
+
+    func rgb(x: Double, y: Double) -> [CGFloat] {
+        guard let raw = bitmap.colorAt(x: Int(x * Double(bitmap.pixelsWide)),
+                                       y: Int(y * Double(bitmap.pixelsHigh))) else {
+            fatalError("Cannot sample artwork")
+        }
+        // colorAt reports the stored channels using a calibrated color object. The
+        // PNG's embedded profile defines what those channels actually represent.
+        let components = [raw.redComponent, raw.greenComponent, raw.blueComponent, raw.alphaComponent]
+        guard let color = NSColor(colorSpace: bitmap.colorSpace, components: components, count: 4)
+            .usingColorSpace(.sRGB) else { fatalError("Cannot convert artwork to sRGB") }
+        require(color.alphaComponent > 0.95, "Expected an opaque foreground pixel")
+        return [color.redComponent, color.greenComponent, color.blueComponent]
+    }
+}
+
+private func luminance(_ channels: [CGFloat]) -> CGFloat {
+    let linear = channels.map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722
+}
+
+private func check(_ url: URL, dark: Bool) throws {
+    guard let image = NSBitmapImageRep(data: try Data(contentsOf: url)) else { fatalError("Invalid image: \(url.path)") }
+    let samples = Samples(bitmap: image)
+    let dry = samples.rgb(x: 0.5, y: 0.24)
+    let expected: [CGFloat] = (dark ? [94, 182, 201] : [42, 123, 155]).map { CGFloat($0) / 255 }
+    require(zip(dry, expected).allSatisfy { abs($0 - $1) < 0.035 },
+            "Dry arrow does not match the app accent in \(url.lastPathComponent): \(dry)")
+    let submerged = samples.rgb(x: 0.52, y: 0.47)
+    let water = samples.rgb(x: 0.31, y: 0.47)
+    let contrast = (luminance(water) + 0.05) / (luminance(submerged) + 0.05)
+    require(contrast > 2.7, "Water and submerged arrow merge in \(url.lastPathComponent): \(contrast)")
 }
 
 let assets = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
@@ -21,22 +48,20 @@ let assets = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 for name in ["SidebarAppIcon", "AboutAppIcon"] {
     let folder = assets.appendingPathComponent("\(name).imageset")
     struct Catalog: Decodable {
-        struct Image: Decodable { let filename: String }
-        let images: [Image]
+        struct Entry: Decodable {
+            struct Appearance: Decodable { let value: String }
+            let filename: String
+            let appearances: [Appearance]?
+        }
+        let images: [Entry]
     }
     let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: folder.appendingPathComponent("Contents.json")))
-    for image in catalog.images { try check(folder.appendingPathComponent(image.filename)) }
+    for entry in catalog.images {
+        try check(folder.appendingPathComponent(entry.filename), dark: entry.appearances?.contains { $0.value == "dark" } ?? false)
+    }
 }
-for path in CommandLine.arguments.dropFirst() { try check(URL(fileURLWithPath: path)) }
-
-private func check(_ url: URL) throws {
-    guard let image = NSBitmapImageRep(data: try Data(contentsOf: url)) else { fatalError("Invalid image at \(url.path)") }
-    let shield = sample(image, x: 0.35)
-    let arrow = sample(image, x: 0.5)
-    // Allow the native material to shade the pearl shield, while rejecting the
-    // saturated blue previously generated for the Dark rendition.
-    require(shield.allSatisfy { $0 > 0.70 } && shield.max()! - shield.min()! < 0.22,
-            "Expected a pale shield in \(url.lastPathComponent), got \(shield)")
-    require(arrow[0] + 0.10 < arrow[1] && arrow[1] < arrow[2] && shield[1] - arrow[1] > 0.30,
-            "Expected a dark teal arrow distinct from the shield in \(url.lastPathComponent), got \(arrow)")
+for path in CommandLine.arguments.dropFirst() {
+    let file = URL(fileURLWithPath: path)
+    try check(file, dark: file.lastPathComponent.lowercased().contains("dark"))
 }
+print("Verified the native accent and submerged arrow contrast in every Sidebar and About rendition.")

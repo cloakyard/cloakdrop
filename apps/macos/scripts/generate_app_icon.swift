@@ -8,7 +8,7 @@ import Foundation
 // appearance-specific exports instead. The AppIcon.appiconset copies remain
 // aligned as fallbacks for tooling that still expects conventional PNG slots.
 //
-// Run from apps/macos with Xcode 26.4 or later:
+// Run from apps/macos with Xcode 27 or later:
 //
 //   swift scripts/generate_app_icon.swift
 //
@@ -44,7 +44,7 @@ func iconComposerTool() -> String {
         .appendingPathComponent("Applications/Icon Composer.app/Contents/Executables/ictool")
         .path
     guard fm.isExecutableFile(atPath: tool) else {
-        fatalError("Icon Composer's ictool is unavailable — install or select Xcode 26.4 or later")
+        fatalError("Icon Composer's ictool is unavailable — install or select Xcode 27 or later")
     }
     return tool
 }
@@ -63,6 +63,7 @@ func render(_ size: Int, rendition: String = "Default", to path: String) {
         "--width", "\(size)",
         "--height", "\(size)",
         "--scale", "1",
+        "--design-generation", "27",
     ]
     do {
         try p.run()

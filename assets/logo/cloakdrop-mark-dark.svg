@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="name description">
+  <title id="name">CloakDrop</title>
+  <desc id="description">A teal download arrow breaks the surface of a water drop. Its submerged head widens and softens inside the original drop-shield silhouette.</desc>
+  <defs>
+    <clipPath id="tile-clip">
+      <circle cx="64" cy="64" r="61" />
+    </clipPath>
+    <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" id="drop-outline" />
+    <path d="M59.9 41.7 Q65.4 40.1 70.5 42.1 C70.3 44.6 70.9 48.6 72.2 53.9 C75.5 53.7 79.7 53.0 82.3 53.0 C86.2 53.0 88.2 56.0 85.9 58.9 C82.2 64.2 74.9 71.8 69.6 76.0 C67.7 77.7 65.3 77.8 63.2 76.0 C57.9 71.4 49.1 64.6 44.9 59.6 C42.6 56.9 44.1 54.4 47.6 54.4 C50.2 54.4 55.0 54.7 59.6 54.5 C60.0 50.5 59.8 46.3 59.9 41.7Z" fill="inherit" id="underwater-outline" />
+    <clipPath id="water-clip">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="#FFF" />
+    </clipPath>
+    <clipPath id="dry-clip">
+      <rect x="0" y="0" width="128" height="46" />
+    </clipPath>
+    <linearGradient id="water-body" gradientUnits="userSpaceOnUse" x1="35" y1="43" x2="88" y2="102">
+      <stop offset="0" stop-color="#81B3B9" stop-opacity="1" />
+      <stop offset="0.22" stop-color="#71A4AF" stop-opacity="1" />
+      <stop offset="0.56" stop-color="#6094A0" stop-opacity="1" />
+      <stop offset="0.8" stop-color="#588695" stop-opacity="1" />
+      <stop offset="1" stop-color="#4B7986" stop-opacity="1" />
+    </linearGradient>
+    <radialGradient id="round-light" gradientUnits="userSpaceOnUse" cx="43" cy="53" r="46">
+      <stop offset="0" stop-color="#CEE8E2" stop-opacity="0.46" />
+      <stop offset="0.58" stop-color="#B9E3DB" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#B9E3DB" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="65" cy="51" r="69">
+      <stop offset="0" stop-color="#224855" stop-opacity="0" />
+      <stop offset="0.54" stop-color="#224855" stop-opacity="0" />
+      <stop offset="0.85" stop-color="#1B3C4B" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#102E41" stop-opacity="0.48" />
+    </radialGradient>
+    <linearGradient id="submerged-ink" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="2" y2="77">
+      <stop offset="0" stop-color="#326E81" stop-opacity="1" />
+      <stop offset="0.3" stop-color="#205970" stop-opacity="1" />
+      <stop offset="0.66" stop-color="#164C62" stop-opacity="1" />
+      <stop offset="1" stop-color="#286073" stop-opacity="0.78" />
+    </linearGradient>
+    <linearGradient id="submerged-focus" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="2" y2="77">
+      <stop offset="0" stop-color="#326E81" stop-opacity="1" />
+      <stop offset="0.29" stop-color="#205970" stop-opacity="0.85" />
+      <stop offset="0.5" stop-color="#164C62" stop-opacity="0.36" />
+      <stop offset="0.77" stop-color="#286073" stop-opacity="0" />
+      <stop offset="1" stop-color="#286073" stop-opacity="0" />
+    </linearGradient>
+    <filter id="water-diffusion" filterUnits="userSpaceOnUse" x="33" y="31" width="67" height="60" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.33" />
+    </filter>
+    <linearGradient id="frost-veil" gradientUnits="userSpaceOnUse" x1="43" y1="55" x2="74" y2="109">
+      <stop offset="0" stop-color="#CEE8E5" stop-opacity="0" />
+      <stop offset="0.22" stop-color="#CEE8E5" stop-opacity="0.02" />
+      <stop offset="0.52" stop-color="#98CFCC" stop-opacity="0.12" />
+      <stop offset="0.75" stop-color="#BBE3DC" stop-opacity="0.27" />
+      <stop offset="1" stop-color="#C3DCDC" stop-opacity="0.14" />
+    </linearGradient>
+    <radialGradient id="bowl-light" gradientUnits="userSpaceOnUse" cx="53" cy="108" r="38">
+      <stop offset="0" stop-color="#EBFAEF" stop-opacity="0.28" />
+      <stop offset="0.4" stop-color="#D0ECE4" stop-opacity="0.17" />
+      <stop offset="1" stop-color="#D0ECE4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="surface-rim" gradientUnits="userSpaceOnUse" x1="40" y1="46" x2="84" y2="103">
+      <stop offset="0" stop-color="#E7F7F3" stop-opacity="0.78" />
+      <stop offset="0.32" stop-color="#EBF9F8" stop-opacity="0.63" />
+      <stop offset="0.58" stop-color="#91B6B6" stop-opacity="0.2" />
+      <stop offset="0.84" stop-color="#133E50" stop-opacity="0.53" />
+      <stop offset="1" stop-color="#142F3F" stop-opacity="0.63" />
+    </linearGradient>
+    <linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="27" y1="53" x2="61" y2="43">
+      <stop offset="0" stop-color="#E8FCF9" stop-opacity="0" />
+      <stop offset="0.32" stop-color="#F5FFFB" stop-opacity="0.75" />
+      <stop offset="0.58" stop-color="#F5FFF9" stop-opacity="0.82" />
+      <stop offset="1" stop-color="#D5EFEC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="caustic" gradientUnits="userSpaceOnUse" x1="38" y1="96" x2="87" y2="98">
+      <stop offset="0" stop-color="#E8FFEF" stop-opacity="0" />
+      <stop offset="0.34" stop-color="#DBF8EA" stop-opacity="0.11" />
+      <stop offset="0.65" stop-color="#EBFFF3" stop-opacity="0.42" />
+      <stop offset="0.84" stop-color="#DEF8ED" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#D0F0E8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="interface" gradientUnits="userSpaceOnUse" x1="53" y1="44" x2="79" y2="45">
+      <stop offset="0" stop-color="#B8DFDF" stop-opacity="0" />
+      <stop offset="0.29" stop-color="#D4F3EE" stop-opacity="0.46" />
+      <stop offset="0.54" stop-color="#F0FFF8" stop-opacity="0.85" />
+      <stop offset="0.81" stop-color="#E7FCF5" stop-opacity="0.51" />
+      <stop offset="1" stop-color="#C5E8E3" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile-clip)">
+    <g id="field">
+      <rect width="128" height="128" fill="#232830" class="air-icon-field" />
+      <circle cx="64" cy="64" r="61" class="air-icon-contour" fill="none" stroke="#363D48" stroke-width="1.65" />
+    </g>
+    <g id="motif">
+      <g id="dry-arrow">
+        <g clip-path="url(#dry-clip)">
+          <path d="M30.2 24.2a1.8 1.8 0 0 1 3.6 0v9.3h3.1c1.4 0 2.1 1.7 1.1 2.7l-4.7 4.9a1.8 1.8 0 0 1-2.6 0L26 36.2c-1-1-.3-2.7 1.1-2.7h3.1v-9.3Z" fill="#5EB6C9" transform="matrix(3 0 0 3 -32 -48)" />
+        </g>
+      </g>
+      <g id="water-volume">
+        <use href="#drop-outline" fill="url(#water-body)" />
+        <use href="#drop-outline" fill="url(#round-light)" />
+        <use href="#drop-outline" fill="url(#depth)" />
+      </g>
+      <g id="submerged-arrow">
+        <g clip-path="url(#water-clip)">
+          <g transform="translate(1.85 0)">
+            <use href="#underwater-outline" fill="url(#submerged-ink)" filter="url(#water-diffusion)" />
+            <use href="#underwater-outline" fill="url(#submerged-focus)" />
+            <path d="M72.4 54 C76.1 53.8 79.8 52.9 82.5 53.1 Q85.3 53.3 86 55.1 C82.6 53.8 77 55.3 72.6 55.2Z" fill="#C2F3EB" opacity="0.32" />
+          </g>
+        </g>
+      </g>
+      <g id="surface-optics">
+        <use href="#drop-outline" fill="url(#frost-veil)" />
+        <use href="#drop-outline" fill="url(#bowl-light)" />
+        <path d="M38.9 94.1 C49.1 102.8 61.9 105.1 73.7 100.5 C80.2 98.0 85.5 94.0 90.2 88.1 C86.4 94.6 81.1 99.7 74.8 102.2 C60.2 107.8 47.2 102.1 38.9 94.1Z" fill="url(#caustic)" />
+        <use href="#drop-outline" fill="none" stroke="url(#surface-rim)" stroke-width="0.95" stroke-linejoin="round" />
+        <path d="M26.4 64.1 C27.2 54 33.4 51.1 42.9 48.8 C47.1 47.8 50.8 47 54.4 45.9 C49.7 48.3 45.1 49.3 40.2 50.6 C34.4 52.3 29.7 54.7 27.9 61.2 Q27.2 63.3 26.4 64.1Z" fill="url(#lip)" />
+        <path d="M52.0 45.8 Q59.7 43.9 64 41.9 Q69.1 43.9 77.5 45.9 Q68.7 44.7 64.0 43.9 Q59.4 45.1 52.0 45.8Z" fill="url(#interface)" />
+      </g>
+    </g>
+  </g>
+</svg>

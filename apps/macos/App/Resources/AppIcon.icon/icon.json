@@ -1,49 +1,81 @@
 {
-  "fill" : {
-    "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
-  },
-  "groups" : [
+  "groups": [
     {
-      "layers" : [
+      "layers": [
         {
-          "image-name" : "02-download-arrow.svg",
-          "name" : "02-download-arrow",
-          "fill-specializations" : [
+          "name": "Meniscus, reflections and frost",
+          "image-name-specializations": [
             {
-              "appearance" : "dark",
-              "value" : { "solid" : "extended-srgb:0.09020,0.39216,0.49020,1.00000" }
+              "value": "03-surface-optics.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "03-surface-optics-dark.svg"
             }
           ]
         },
         {
-          "image-name" : "01-shield.svg",
-          "name" : "01-shield",
-          "fill-specializations" : [
+          "name": "Refracted submerged arrow",
+          "image-name-specializations": [
             {
-              "appearance" : "dark",
-              "value" : { "solid" : "extended-srgb:0.96078,0.98039,0.98824,1.00000" }
+              "value": "02-submerged-arrow.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "02-submerged-arrow-dark.svg"
             }
           ]
         },
         {
-          "image-name" : "00-background.svg",
-          "name" : "00-background"
+          "name": "Teal water volume",
+          "image-name-specializations": [
+            {
+              "value": "01-water-volume.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "01-water-volume-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Transfer arrow above water",
+          "image-name-specializations": [
+            {
+              "value": "00-dry-arrow.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "00-dry-arrow-dark.svg"
+            }
+          ]
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
       }
     }
   ],
-  "supported-platforms" : {
-    "circles" : [
-      "watchOS"
-    ],
-    "squares" : "shared"
-  }
+  "supported-platforms": {
+    "squares": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ]
 }

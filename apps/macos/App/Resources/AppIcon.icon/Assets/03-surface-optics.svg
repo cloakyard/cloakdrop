@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Meniscus, reflections and frost</title>
+  <defs>
+    <radialGradient id="bowl-light" gradientUnits="userSpaceOnUse" cx="53" cy="108" r="38">
+      <stop offset="0" stop-color="#EBFAEF" stop-opacity="0.47" />
+      <stop offset="0.4" stop-color="#D0ECE4" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#D0ECE4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="caustic" gradientUnits="userSpaceOnUse" x1="38" y1="96" x2="87" y2="98">
+      <stop offset="0" stop-color="#E8FFEF" stop-opacity="0" />
+      <stop offset="0.34" stop-color="#DBF8EA" stop-opacity="0.11" />
+      <stop offset="0.65" stop-color="#EBFFF3" stop-opacity="0.54" />
+      <stop offset="0.84" stop-color="#DEF8ED" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#D0F0E8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="frost-veil" gradientUnits="userSpaceOnUse" x1="43" y1="55" x2="74" y2="109">
+      <stop offset="0" stop-color="#CEE8E5" stop-opacity="0" />
+      <stop offset="0.22" stop-color="#CEE8E5" stop-opacity="0.02" />
+      <stop offset="0.52" stop-color="#BADED9" stop-opacity="0.16" />
+      <stop offset="0.75" stop-color="#D7EBE4" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#E5F0EC" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="interface" gradientUnits="userSpaceOnUse" x1="53" y1="44" x2="79" y2="45">
+      <stop offset="0" stop-color="#B8DFDF" stop-opacity="0" />
+      <stop offset="0.29" stop-color="#E4FAF2" stop-opacity="0.46" />
+      <stop offset="0.54" stop-color="#F0FFF8" stop-opacity="0.85" />
+      <stop offset="0.81" stop-color="#E7FCF5" stop-opacity="0.51" />
+      <stop offset="1" stop-color="#C5E8E3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="27" y1="53" x2="61" y2="43">
+      <stop offset="0" stop-color="#E8FCF9" stop-opacity="0" />
+      <stop offset="0.32" stop-color="#F5FFFB" stop-opacity="0.75" />
+      <stop offset="0.58" stop-color="#F5FFF9" stop-opacity="0.82" />
+      <stop offset="1" stop-color="#D5EFEC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="surface-rim" gradientUnits="userSpaceOnUse" x1="40" y1="46" x2="84" y2="103">
+      <stop offset="0" stop-color="#E7F7F3" stop-opacity="0.88" />
+      <stop offset="0.32" stop-color="#EBF9F8" stop-opacity="0.59" />
+      <stop offset="0.58" stop-color="#53939F" stop-opacity="0.2" />
+      <stop offset="0.84" stop-color="#235F72" stop-opacity="0.53" />
+      <stop offset="1" stop-color="#214E60" stop-opacity="0.63" />
+    </linearGradient>
+  </defs>
+  <g id="surface-optics">
+    <g fill="url(#frost-veil)">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+    <g fill="url(#bowl-light)">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+    <path d="M38.9 94.1 C49.1 102.8 61.9 105.1 73.7 100.5 C80.2 98.0 85.5 94.0 90.2 88.1 C86.4 94.6 81.1 99.7 74.8 102.2 C60.2 107.8 47.2 102.1 38.9 94.1Z" fill="url(#caustic)" />
+    <g fill="none" stroke="url(#surface-rim)" stroke-width="0.95" stroke-linejoin="round">
+      <path d="M64 41.6c8.2 3.4 17.2 4 26.6 6.8 10 3 13.8 7.8 13.8 19.8 0 16.8 -12.4 30.8 -25 36.8 -9.8 4.8 -21 4.8 -30.8 0 -12.6 -6 -25 -20 -25 -36.8 0 -12 3.8 -16.8 13.8 -19.8 9.4 -2.8 18.4 -3.4 26.6 -6.8Z" fill="inherit" />
+    </g>
+    <path d="M26.4 64.1 C27.2 54 33.4 51.1 42.9 48.8 C47.1 47.8 50.8 47 54.4 45.9 C49.7 48.3 45.1 49.3 40.2 50.6 C34.4 52.3 29.7 54.7 27.9 61.2 Q27.2 63.3 26.4 64.1Z" fill="url(#lip)" />
+    <path d="M52.0 45.8 Q59.7 43.9 64 41.9 Q69.1 43.9 77.5 45.9 Q68.7 44.7 64.0 43.9 Q59.4 45.1 52.0 45.8Z" fill="url(#interface)" />
+  </g>
+</svg>
