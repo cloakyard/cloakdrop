@@ -10,6 +10,25 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <language>en</language>
         <item>
             <title>1.0.0</title>
+            <pubDate>Tue, 01 Dec 2026 22:13:23 +0530</pubDate>
+            <sparkle:version>20261201.1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# CloakDrop 1.0.0 RC 5
+
+Build 20261201.1 for Apple silicon and macOS 26 or later.
+
+The new icon shows a teal arrow entering a pale water droplet, with a refracted tip below the surface. The Dock, sidebar and About window use the new artwork. The Finder installer has a folded-page help icon on the Install Guide text file.
+
+Download `CloakDrop-v1.0.0-rc.5.dmg`, open it and drag CloakDrop into Applications. This prerelease uses ad hoc signing and is unnotarized. If macOS blocks first launch, see [Apple’s opening guidance](https://support.apple.com/en-us/102445).
+
+Existing users can choose **Settings → About → Check for Updates**. Sparkle verifies the signed feed and archive. The release includes SHA-256 checksums for the installer and update ZIP.
+]]></description>
+            <enclosure url="https://github.com/cloakyard/cloakdrop/releases/download/v1.0.0-rc.5/CloakDrop-20261201.1.zip" length="36796891" type="application/octet-stream" sparkle:edSignature="8RC00R3BraVyPI3T1kf46ZjPRtTPSZk9DR5o0tvRqzQkNKqAQeZVhv8ORot+gUM2+plNV4iC7NwU9MvvIYWODw=="/>
+        </item>
+        <item>
+            <title>1.0.0</title>
             <pubDate>Wed, 18 Nov 2026 20:42:07 +0530</pubDate>
             <sparkle:version>20261118.6</sparkle:version>
             <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
@@ -20,6 +39,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: ALKQwqJj9/eovBhfoZP7tFK/cVHSml8N6vJw0RQ3i6sESyix6P/M0DSc9zKAfkPJTuydUT4A755w2tC8/g36Ag==
-length: 1326
+edSignature: XweQohwXetckRdVzdzT5hs87u+frAhMUR4b+clreQ1yrq4WZ9WvwX9g0qY/ZLvIqJ+ip8FUMca7hJkKVqFlWBA==
+length: 2867
 -->
