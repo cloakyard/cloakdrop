@@ -16,7 +16,7 @@ struct RootView: View {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 208, ideal: 244, max: 300)
         } detail: {
-            PersistentInspectorSplitView()
+            PersistentInspectorSplitView(visibleDownloads: model.filteredDownloads)
         }
         .sheet(isPresented: $model.isAddSheetPresented) {
             AddDownloadSheet()
@@ -122,6 +122,8 @@ struct RootView: View {
 /// when `isPresented` is always true. Keeping the detail in this bounded split prevents that hidden
 /// state altogether while preserving a small, useful resize range.
 private struct PersistentInspectorSplitView: View {
+    let visibleDownloads: [Download]
+
     private static let minimumWidth = 300.0
     private static let idealWidth = 320.0
     private static let maximumWidth = 360.0
@@ -135,7 +137,7 @@ private struct PersistentInspectorSplitView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            DownloadListView()
+            DownloadListView(visibleDownloads: visibleDownloads)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             InspectorDivider(
@@ -143,7 +145,7 @@ private struct PersistentInspectorSplitView: View {
                 range: Self.minimumWidth...Self.maximumWidth
             )
 
-            InspectorView()
+            InspectorView(hasVisibleDownloads: !visibleDownloads.isEmpty)
                 .frame(width: inspectorWidth)
                 .background(Color(nsColor: .textBackgroundColor))
         }

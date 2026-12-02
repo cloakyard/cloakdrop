@@ -38,7 +38,7 @@ npm run dev
 | `npm run build` | Sync source assets and build static `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm audit` | Check the dependency graph |
-| `npx --yes knip@6.48.0` | Audit the web module/dependency graph |
+| `npx --yes knip@6.50.0` | Audit the web module/dependency graph |
 
 TypeScript 6 is retained for the supported Astro checker. Astro 7 may leave a server running after the command returns; stop owned servers with `npx astro dev stop` or `npx astro preview stop`.
 

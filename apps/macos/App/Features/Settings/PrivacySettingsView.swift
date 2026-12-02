@@ -27,9 +27,11 @@ struct PrivacySettingsView: View {
                     .font(.system(size: 38))
                     .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Privacy Policy")
                         .font(.title2.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
                     Text("Last updated \(Self.revisionDate.formatted(.dateTime.month(.wide).day().year()))")
                         .font(.callout)
                         .foregroundStyle(.secondary)

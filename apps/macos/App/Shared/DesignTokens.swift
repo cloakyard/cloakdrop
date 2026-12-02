@@ -77,6 +77,7 @@ struct CapsuleProgressBar: View {
 /// offset is a pure function of time — reliable where an `onAppear`-triggered `repeatForever`
 /// implicit animation can silently fail to start.
 private struct ActivitySweep: View {
+    @Environment(\.scenePhase) private var scenePhase
     let peak: Color
 
     /// Seconds for one traversal, plus a short pause between passes.
@@ -88,7 +89,7 @@ private struct ActivitySweep: View {
             let band = max(34, geo.size.width * 0.4)
             let span = geo.size.width + band                // fully off-screen at both ends
             let period = travelDuration + pause
-            TimelineView(.animation) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: scenePhase != .active)) { timeline in
                 let t = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: period)
                 // Advance only during the travel window; rest off-screen-left during the pause.
                 let progress = min(1, max(0, t / travelDuration))

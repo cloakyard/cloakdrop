@@ -4,6 +4,8 @@ import DownloadModels
 /// The content column: searchable, sortable, multi-selectable list of downloads with a
 /// Liquid Glass toolbar above it.
 struct DownloadListView: View {
+    let visibleDownloads: [Download]
+
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -20,10 +22,8 @@ struct DownloadListView: View {
     var body: some View {
         @Bindable var model = model
         Group {
-            if model.filteredDownloads.isEmpty {
-                // Float the banners over the placeholder: an inset would shrink this pane and push
-                // the empty state's fractional anchor out of line with the inspector's (its title is
-                // meant to sit on the same line as "No Selection" — see EmptyStateView).
+            if visibleDownloads.isEmpty {
+                // A banner floats above the placeholder so its introduction stays in place.
                 emptyState
                     .overlay(alignment: .top) { banners }
             } else {
@@ -35,7 +35,7 @@ struct DownloadListView: View {
         .navigationTitle(model.effectiveSelection.title)
         .searchable(text: $model.searchText, placement: .toolbar, prompt: "Search downloads")
         .toolbar { toolbarContent }
-        .onChange(of: model.filteredDownloads.map(\.id)) { _, visibleIDs in
+        .onChange(of: visibleDownloads.map(\.id)) { _, visibleIDs in
             model.selectedDownloadIDs.formIntersection(visibleIDs)
         }
         .dropDestination(for: URL.self) { urls, _ in
@@ -135,7 +135,7 @@ struct DownloadListView: View {
     private var list: some View {
         @Bindable var model = model
         return List(selection: $model.selectedDownloadIDs) {
-            ForEach(model.filteredDownloads) { download in
+            ForEach(visibleDownloads) { download in
                 DownloadRowView(download: download)
                     .tag(download.id)
                     .contextMenu { rowMenu(download) }
@@ -159,8 +159,6 @@ struct DownloadListView: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        // All three states render through EmptyStateView so the title stays on the same line as the
-        // inspector's "No Selection" (ContentUnavailableView self-centers and would break that).
         if !model.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
             EmptyStateView("No Results", systemImage: "magnifyingglass") {
                 Text("No downloads match “\(model.searchText)”.")
@@ -268,7 +266,7 @@ struct DownloadListView: View {
     /// multi-selection (standard macOS behaviour), otherwise just the clicked row.
     private func actionTargets(for download: Download) -> [Download] {
         if model.selectedDownloadIDs.contains(download.id), model.selectedDownloadIDs.count > 1 {
-            return model.filteredDownloads.filter { model.selectedDownloadIDs.contains($0.id) }
+            return visibleDownloads.filter { model.selectedDownloadIDs.contains($0.id) }
         }
         return [download]
     }

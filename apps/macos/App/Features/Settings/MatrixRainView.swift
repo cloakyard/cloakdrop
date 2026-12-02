@@ -8,6 +8,7 @@ import SwiftUI
 struct AboutHeaderView: View {
     /// Rendered app version, e.g. "1.0 (1)".
     let version: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var taps = 0
     @State private var matrixMode = false
@@ -33,9 +34,12 @@ struct AboutHeaderView: View {
             }
             .overlay {
                 // While it rains, a transparent catcher turns any tap into "stop".
-                if matrixMode { Color.clear.contentShape(.rect).onTapGesture { stop() } }
+                if matrixMode {
+                    Color.clear.contentShape(.rect).onTapGesture { stop() }.accessibilityHidden(true)
+                }
             }
-            .animation(.easeInOut(duration: 0.45), value: matrixMode)
+            .onDisappear { stop() }
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: matrixMode)
     }
 
     private var content: some View {
@@ -43,12 +47,11 @@ struct AboutHeaderView: View {
             Button(action: registerTap) {
                 icon
                     .frame(width: 84, height: 84)
-                    .scaleEffect(matrixMode ? 1.05 : 1)
                     .shadow(color: .green.opacity(matrixMode ? 0.7 : 0), radius: 14)
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text(verbatim: "CloakDrop"))
+            .accessibilityLabel(matrixMode ? Text("Stop Matrix animation") : Text(verbatim: "CloakDrop"))
 
             VStack(spacing: 3) {
                 Text(wordmark)
@@ -107,6 +110,7 @@ struct AboutHeaderView: View {
 /// every column's motion and every cell's glyph are a pure function of elapsed time via a hash, so
 /// there's nothing to keep in sync between frames. Reduce Motion renders a single still frame.
 struct MatrixRainView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -116,7 +120,7 @@ struct MatrixRainView: View {
                     Self.draw(in: &context, size: size, time: 1.2)
                 }
             } else {
-                TimelineView(.animation) { timeline in
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: scenePhase != .active)) { timeline in
                     Canvas { context, size in
                         Self.draw(in: &context, size: size,
                                   time: timeline.date.timeIntervalSinceReferenceDate)
@@ -125,6 +129,7 @@ struct MatrixRainView: View {
             }
         }
         .background(.black)
+        .accessibilityHidden(true)
     }
 
     // MARK: Rendering

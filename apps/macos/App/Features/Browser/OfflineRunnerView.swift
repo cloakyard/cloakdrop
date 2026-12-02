@@ -1,4 +1,3 @@
-import Combine
 import SwiftUI
 
 /// The browser's offline-page easter egg: a tiny native runner that stays entirely on-device.
@@ -93,6 +92,8 @@ private struct OfflineRunnerView: View {
     @AppStorage("browser.offlineRunner.highScore") private var highScore = 0
     @AppStorage("browser.offlineRunner.isMuted") private var isMuted = false
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var phase: RunnerPhase = .ready
     @State private var score = 0.0
@@ -109,7 +110,9 @@ private struct OfflineRunnerView: View {
     @State private var lastTick = Date()
     @State private var audio = RunnerAudioController()
     @FocusState private var isFocused: Bool
-    private let ticks = Timer.publish(every: 1.0 / 30.0, on: .main, in: .common).autoconnect()
+    private var needsTicks: Bool {
+        scenePhase == .active && (phase == .running || !reduceMotion)
+    }
 
     var body: some View {
         let isExpanded = trackHeight >= 320
@@ -172,7 +175,22 @@ private struct OfflineRunnerView: View {
             jumpOrStart()
             return .handled
         }
-        .onReceive(ticks) { tick(at: $0) }
+        .task(id: needsTicks) {
+            guard needsTicks else { return }
+            lastTick = Date()
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1.0 / 30))
+                guard !Task.isCancelled else { return }
+                tick(at: Date())
+            }
+        }
+        .onChange(of: scenePhase) { _, activity in
+            if activity != .active {
+                audio.stop()
+            } else if phase == .running {
+                audio.beginRun()
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Cloak Runner")
         .accessibilityValue("Score \(displayedScore), best \(highScore)")
@@ -406,7 +424,9 @@ private struct OfflineRunnerView: View {
         lastTick = now
         guard delta > 0 else { return }
 
-        ambientTime = (ambientTime + CGFloat(delta)).truncatingRemainder(dividingBy: 3_600)
+        if !reduceMotion {
+            ambientTime = (ambientTime + CGFloat(delta)).truncatingRemainder(dividingBy: 3_600)
+        }
         guard phase == .running else { return }
 
         let dt = CGFloat(delta)

@@ -22,8 +22,7 @@ The older inventory and dependency evidence below retain their original dates.
 The subsequent [November 3 regression and dependency audit](../../docs/audits/2026-11-03-full-audit.md)
 fixes manual pause/move intent during network recovery, concurrent playlist deduplication, and
 opaque playlist extraction errors. It records the full core suite, native workflows, six live
-media cases, website checks, and their limits. Current direct dependencies include GRDB 7.12.0,
-Astro 7.4.5 and Wrangler 4.156.2. The official yt-dlp frozen-runtime exception remains explicit.
+media cases, website checks, and their limits. The native core uses GRDB 7.12.1. The website pins Astro and Wrangler in its package manifest. The official yt-dlp frozen-runtime exception remains explicit.
 
 ## Implemented in the current source
 

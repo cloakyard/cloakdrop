@@ -78,6 +78,7 @@ const sections = [
   ),
 ];
 let frame = 0;
+let activeSection: HTMLElement | undefined;
 function updateCurrent() {
   frame = 0;
   // A short final section can reach the bottom of the page before its heading reaches the threshold.
@@ -85,6 +86,8 @@ function updateCurrent() {
   const current = atBottom ? sections.at(-1) : sections
     .filter((section) => section.getBoundingClientRect().top <= Math.min(innerHeight * 0.3, 180))
     .at(-1);
+  if (current === activeSection) return;
+  activeSection = current;
   for (const link of links) {
     if (current && link.hash === `#${current.id}`) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -93,6 +96,8 @@ function updateCurrent() {
 function requestUpdate() {
   if (!frame) frame = requestAnimationFrame(updateCurrent);
 }
-window.addEventListener("scroll", requestUpdate, { passive: true });
-window.addEventListener("resize", requestUpdate, { passive: true });
-updateCurrent();
+if (sections.length) {
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateCurrent();
+}

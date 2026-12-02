@@ -6,6 +6,7 @@ import DownloadModels
 /// grab, or an HLS/DASH media grab all get a header + at-a-glance chips, then only the sections
 /// that apply (Media, Segments, Details, Integrity, Provenance).
 struct InspectorView: View {
+    let hasVisibleDownloads: Bool
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -18,7 +19,7 @@ struct InspectorView: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
-            } else {
+            } else if hasVisibleDownloads {
                 EmptyStateView("No Selection", systemImage: "info.circle") {
                     Text("Select a download to see its details.")
                         .font(.callout)

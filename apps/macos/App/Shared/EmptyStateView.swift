@@ -2,11 +2,8 @@ import SwiftUI
 
 /// A centered empty-state — icon, title, and optional message/action below.
 ///
-/// Unlike `ContentUnavailableView`, which self-centers its *whole* block (so two side-by-side empty
-/// panes with different amounts of content land their titles at different heights), this anchors the
-/// icon + title at a consistent fraction from the top. That keeps the list's "No Downloads" and the
-/// inspector's "No Selection" titles aligned on the same line, with any message/button flowing below
-/// without shifting the title.
+/// Anchoring the icon and title keeps them aligned across states with different descriptions
+/// or actions.
 struct EmptyStateView<Extra: View>: View {
     let title: Text
     let systemImage: String
