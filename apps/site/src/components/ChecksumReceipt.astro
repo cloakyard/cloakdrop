@@ -10,12 +10,17 @@ const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
 ---
 <svg class="checksum-proof" viewBox="0 0 336 178" role="img" aria-labelledby="checksum-title checksum-description" focusable="false">
   <title id="checksum-title">An ISO file and its matching checksum receipt</title>
-  <desc id="checksum-description">The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, {fragment}. A check on the receipt confirms the match.</desc>
+  <desc id="checksum-description">The file shows three received blocks. Both show the same sample SHA-256 fragment, {fragment}. A check on the receipt confirms the match.</desc>
   <g class="checksum-file">
     <image class="glass-face" href="/glass/file.webp" x="9" y="0" width="147" height="177" />
     <text class="file-label" x="38" y="34">ISO</text>
     <path class="disc-pixels" d={disc} transform="translate(38 40) scale(.47)" />
-    <image class="receipt-receiver" href="/glass/receiver.svg" x="84" y="29" width="39" height="42" />
+    <g class="received-blocks" transform="translate(80 50)" fill="var(--paper-ink)">
+      {[0, 12, 24].map((x) => <g transform={`translate(${x} 0)`}>
+        <path d="m0 3 5-3 6 2-5 3Z" opacity=".62" />
+        <path d="m0 4 6 2 5-3v5l-5 3-6-2Z" />
+      </g>)}
+    </g>
     <text class="fingerprint" x="82" y="141" text-anchor="middle">{fragment}</text>
   </g>
   <path class="alignment" d="M157 136h14" />
@@ -40,8 +45,8 @@ const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
     overflow: visible;
     font-family: var(--air-font);
     fill: var(--paper-ink);
-    --paper-ink: color-mix(in srgb, var(--air-paper-ink) 80%, var(--air-light-cloakdrop));
-    --paper-line: color-mix(in srgb, var(--air-light-cloakdrop) 65%, var(--air-line));
+    --paper-ink: color-mix(in srgb, var(--air-paper-ink) 94%, var(--air-light-cloakdrop));
+    --paper-line: color-mix(in srgb, var(--air-light-cloakdrop) 23%, var(--air-line));
   }
   .glass-face { filter: url(#drop-glass); }
   .disc-pixels { fill: var(--paper-ink); }
@@ -50,7 +55,7 @@ const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
   .alignment { fill: none; stroke: var(--paper-ink); stroke-dasharray: 2 4; }
   .receipt-heading { font-size: 16px; font-weight: 550; }
   .fingerprint { font-family: ui-monospace, monospace; font-size: 15px; fill: var(--paper-ink); }
-  .verified circle { fill: var(--paper-ink); }
+  .verified circle { fill: color-mix(in srgb, var(--air-paper-ink) 62%, var(--air-light-cloakdrop)); }
   .verified path { fill: none; stroke: white; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
   @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .checksum-proof[data-align] { view-timeline: --checksum-arrival block; }

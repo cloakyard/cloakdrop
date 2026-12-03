@@ -4,7 +4,7 @@
  * app that consumes them. /assets is the single source of truth; the copies below are
  * generated (and git-ignored) so no logo, icon, or screenshot is duplicated in git.
  *
- * Uses filesystem operations and the original SVG markup, so it runs in Cloudflare's Linux
+ * Pure fs copy — no image tooling — so it runs anywhere, including Cloudflare's Linux
  * build container. Renditions (sizes, WebP, the OG card) are produced once by a human
  * and committed under /assets; this script only distributes them.
  *
@@ -13,11 +13,13 @@
  *
  * Add a consumer by adding an entry to MANIFEST — `to` accepts multiple destinations.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// An older build generated a cropped mark here; exclude it from future static output.
+rmSync(resolve(ROOT, 'apps/site/public/glass/receiver.svg'), { force: true });
 
 /** source (relative to /assets) → one or more destinations (relative to repo root). */
 const MANIFEST = [
@@ -63,16 +65,5 @@ if (missing.length) {
   console.error(`\nsync-assets: missing sources under /assets:\n  - ${missing.join('\n  - ')}`);
   process.exit(1);
 }
-
-// Expose the mark's exact arrow, water volume and optical layers without the round app tile.
-const receiver = readFileSync(resolve(ROOT, 'assets/logo/cloakdrop-mark.svg'), 'utf8');
-if (!receiver.includes('id="water-volume"') || !receiver.includes('id="field"')) {
-  throw new Error('The canonical CloakDrop mark no longer exposes its receiver and field.');
-}
-const glassDirectory = resolve(ROOT, 'apps/site/public/glass');
-mkdirSync(glassDirectory, { recursive: true });
-writeFileSync(resolve(glassDirectory, 'receiver.svg'), receiver
-  .replace('viewBox="0 0 128 128"', 'viewBox="20 16 88 95"')
-  .replace('<g id="field">', '<g id="field" display="none">'));
 
 console.log(`sync-assets: ${copied} copied, ${fresh} up to date.`);

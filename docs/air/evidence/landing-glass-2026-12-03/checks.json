@@ -5,11 +5,16 @@
     "linkedFiles": 2
   },
   "current": {
-    "htmlGzipBytes": 8109,
-    "linkedJsCssGzipBytes": 15077,
+    "htmlGzipBytes": 8202,
+    "linkedJsCssGzipBytes": 15064,
     "linkedFiles": 3
   },
   "glassAssets": {
+    "download-tray.svg": {
+      "bytes": 3309,
+      "sha256": "eda3e480520aab54f0dcb8f7d1c0d353f32bf157875c3bb687de4308c917eb23",
+      "brotliOrGzipApplies": true
+    },
     "file.webp": {
       "bytes": 37056,
       "sha256": "c17a8b44b6022b099514093c00b6d2c75a7318fbe8e3b2616de1fb2660db6fdb",
@@ -19,17 +24,34 @@
       "bytes": 25254,
       "sha256": "3f09f0e9709617a5a2c09a5b80950c2d106e8bc1ab7ac118c44f38dc31d2df88",
       "brotliOrGzipApplies": false
+    }
+  },
+  "phoneArtNeutrality": {
+    "light-hero": {
+      "visiblePixels": 16951,
+      "neutralPercent": 98.64,
+      "distinctColorPercent": 0.29
     },
-    "receiver.svg": {
-      "bytes": 10752,
-      "sha256": "287ff8d56d5c633158ebfa2f6e001f1f764231d5d83ef50afbec35840d916549",
-      "brotliOrGzipApplies": true
+    "light-chapter": {
+      "visiblePixels": 45650,
+      "neutralPercent": 99.03,
+      "distinctColorPercent": 0.67
+    },
+    "dark-hero": {
+      "visiblePixels": 17238,
+      "neutralPercent": 98.74,
+      "distinctColorPercent": 0.29
+    },
+    "dark-chapter": {
+      "visiblePixels": 46795,
+      "neutralPercent": 99.05,
+      "distinctColorPercent": 0.89
     }
   },
   "social": {
-    "bytes": 118621,
-    "sha256": "c2b0a991cce3f0e4bb39fbee43f8913a2b607dddf6d6f7eaf5ff6c4ee12c1fb3",
-    "revision": "/og.png?v=c2b0a991cce3"
+    "bytes": 102586,
+    "sha256": "50ba1df30bf14d751cfcf34f34b346c5c861aa5366ccebb85ec83d9a46dea5fb",
+    "revision": "/og.png?v=50ba1df30bf1"
   },
   "chapter": {
     "chromium": [
@@ -207,7 +229,7 @@
         "visible": true,
         "focus": "verification",
         "early": 5,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "offscreen"
       },
       {
@@ -216,7 +238,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
       },
       {
         "mode": "save",
@@ -224,7 +246,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "save-data"
       },
       {
@@ -233,7 +255,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "constrained"
       },
       {
@@ -242,7 +264,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "forced"
       }
     ],
@@ -421,7 +443,7 @@
         "visible": true,
         "focus": "verification",
         "early": 5,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "offscreen"
       },
       {
@@ -430,7 +452,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
       },
       {
         "mode": "save",
@@ -438,7 +460,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "save-data"
       },
       {
@@ -447,7 +469,7 @@
         "visible": true,
         "focus": "verification",
         "early": 0,
-        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
         "art": "constrained"
       }
     ]
@@ -458,10 +480,10 @@
       "width": 390,
       "height": 844,
       "labels": {
-        "FILE": 57.14,
-        "PKG": 57.14,
-        "ISO": 57.14,
-        "ZIP": 57.14
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
       }
     },
     {
@@ -469,10 +491,10 @@
       "width": 320,
       "height": 568,
       "labels": {
-        "FILE": 57.14,
-        "PKG": 57.14,
-        "ISO": 57.14,
-        "ZIP": 57.14
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
       }
     },
     {
@@ -480,10 +502,21 @@
       "width": 844,
       "height": 390,
       "labels": {
-        "FILE": 47.5,
-        "PKG": 47.5,
-        "ISO": 47.5,
-        "ZIP": 47.5
+        "FILE": 73.1,
+        "PKG": 73.1,
+        "ISO": 73.1,
+        "ZIP": 73.1
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 844,
+      "height": 390,
+      "labels": {
+        "FILE": 73.1,
+        "PKG": 73.1,
+        "ISO": 73.1,
+        "ZIP": 73.1
       }
     },
     {
@@ -491,21 +524,10 @@
       "width": 390,
       "height": 844,
       "labels": {
-        "FILE": 57.14,
-        "PKG": 57.14,
-        "ISO": 57.14,
-        "ZIP": 57.14
-      }
-    },
-    {
-      "driver": "webkit",
-      "width": 844,
-      "height": 390,
-      "labels": {
-        "FILE": 47.5,
-        "PKG": 47.5,
-        "ISO": 47.5,
-        "ZIP": 47.5
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
       }
     },
     {
@@ -513,10 +535,10 @@
       "width": 320,
       "height": 568,
       "labels": {
-        "FILE": 57.14,
-        "PKG": 57.14,
-        "ISO": 57.14,
-        "ZIP": 57.14
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
       }
     }
   ]

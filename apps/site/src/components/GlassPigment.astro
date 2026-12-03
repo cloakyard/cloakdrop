@@ -9,7 +9,7 @@ const toneCurve = '0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985';
       <feComponentTransfer result="engraving">
         <feFuncR type="table" tableValues={toneCurve} /><feFuncG type="table" tableValues={toneCurve} /><feFuncB type="table" tableValues={toneCurve} />
       </feComponentTransfer>
-      <feFlood flood-color="var(--air-light-cloakdrop)" result="pigment" />
+      <feFlood flood-color="light-dark(#969c9d, #a4a9a9)" result="pigment" />
       <feBlend in="engraving" in2="pigment" mode="hard-light" />
       <feComposite in2="SourceAlpha" operator="in" />
     </filter>

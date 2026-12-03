@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="92" viewBox="0 58 154 92">
+  <title>Frosted glass inbox with two received blocks</title>
+  <defs>
+    <linearGradient id="rim" x1=".04" y1=".05" x2=".93" y2=".91"><stop stop-color="#fbfcfc"/><stop offset=".25" stop-color="#b2b5b6"/><stop offset=".51" stop-color="#6f7273"/><stop offset=".72" stop-color="#eeefef"/><stop offset="1" stop-color="#848788"/></linearGradient>
+    <linearGradient id="floor" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#adafaf" stop-opacity=".63"/><stop offset=".5" stop-color="#e2e3e4" stop-opacity=".77"/><stop offset="1" stop-color="#939596" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="front" x1=".15" y1=".04" x2=".73" y2="1"><stop stop-color="#f2f3f3" stop-opacity=".92"/><stop offset=".25" stop-color="#cbcccd" stop-opacity=".87"/><stop offset=".75" stop-color="#9b9e9f" stop-opacity=".85"/><stop offset="1" stop-color="#5c5f60"/></linearGradient>
+    <linearGradient id="packet" x1=".03" y1=".05" x2=".97" y2=".95"><stop stop-color="#f5f6f6"/><stop offset=".26" stop-color="#cfd1d1"/><stop offset=".64" stop-color="#9fa2a3"/><stop offset="1" stop-color="#5f6162"/></linearGradient>
+    <linearGradient id="edge-light" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#fdfdfd"/><stop offset=".42" stop-color="#e5e7e7"/><stop offset=".72" stop-color="#7c7e7f"/><stop offset="1" stop-color="#f5f7f7"/></linearGradient>
+    <pattern id="grain" width="3.6" height="3.1" patternUnits="userSpaceOnUse"><circle cx=".5" cy="1.8" r=".43" fill="white" opacity=".33"/><circle cx="2.4" cy=".5" r=".31" fill="#505253" opacity=".25"/></pattern>
+  </defs>
+  <!-- A shallow pressed-glass inbox, viewed across its front cutout. -->
+  <path d="M7 83 51 64Q55 62 61 63l83 16q6 2 4 7l-10 34q-1 3-5 5l-45 20q-5 2-10 1l-62-15q-5-1-6-6L3 91q-1-6 4-8Z" fill="url(#front)" stroke="#616364" stroke-width="2"/>
+  <path d="m10 84 43-19 87 17-48 27Z" fill="#646768" opacity=".74"/>
+  <path d="m13 86 40-18 3 25-36 16Z" fill="#a1a3a4"/>
+  <path d="m53 68 87 16-10 23-74-14Z" fill="url(#rim)"/>
+  <path d="m18 110 38-17 74 14-42 26Z" fill="url(#floor)"/>
+  <!-- Two received transfer blocks sit behind the translucent lip. -->
+  <g stroke="#797b7b" stroke-width="1.3" stroke-linejoin="round">
+    <path d="m43 104 17-7 39 8-18 9-37-7Z" fill="#c5c7c7"/><path d="m44 108 37 7 18-8v4l-18 9-37-9Z" fill="#797b7c"/>
+    <path d="m46 99 17-7 39 8-18 9-37-7Z" fill="#bfced0"/><path d="m47 102 37 7 18-8v4l-18 9-37-9Z" fill="#949696"/>
+  </g>
+  <path d="m6 84 22 5 6 12 36 8 12-9 10 3 48-23 6 2-12 36-48 24-70-16Z" fill="url(#front)" fill-opacity=".89" stroke="url(#rim)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="m6 84 22 5 6 12 36 8 12-9 10 3 48-23" fill="none" stroke="#fbfbfb" stroke-opacity=".84" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="m11 96 5 26 68 17m12-32 43-21-9 30-34 16" fill="none" stroke="#fcfcfc" stroke-opacity=".44" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="m14 102 18 4 6 7 31 6 12-6v23l-64-15Z" fill="url(#grain)" opacity=".54"/>
+  <path d="m48 122 5 4 11-5" fill="none" stroke="#518083" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m112 94 25-12" stroke="#83abae" stroke-opacity=".78" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

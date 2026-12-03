@@ -12,7 +12,7 @@ const points = pixelPoints(pixelForms[0].rows);
         </div>
         <span class="drop-pixel-type">FILE</span>
       </div>
-      <img class="drop-receiver" src="/glass/receiver.svg" alt="" width="176" height="190" draggable="false" />
+      <img class="drop-tray" src="/glass/download-tray.svg" alt="" width="154" height="92" draggable="false" />
     </div>
   </div>
   <button class="air-artwork-replay" type="button" aria-label="Replay CloakDrop animation" hidden />
@@ -26,7 +26,7 @@ const points = pixelPoints(pixelForms[0].rows);
   const cloud = root.querySelector<HTMLElement>('.drop-pixels')!;
   const label = root.querySelector<HTMLElement>('.drop-pixel-type')!;
   const file = root.querySelector<HTMLElement>('.drop-file-body')!;
-  const receiver = root.querySelector<HTMLImageElement>('.drop-receiver')!;
+  const tray = root.querySelector<HTMLImageElement>('.drop-tray')!;
   const transform = (x: number, y: number) => `translate(${x}px,${y}px)`;
   let currentForm = 0;
   function paint(index: number) {
@@ -67,11 +67,11 @@ const points = pixelPoints(pixelForms[0].rows);
               options: {duration:720, delay:(23-point.row)*3+((i*29)%10)},
             };
           }),
-          // The initial file meets the receiver as the final pixels arrive.
+          // The initial file meets the tray as the final pixels arrive.
           // Subsequent forms change in place inside the seated glass.
           ...(index === 0 ? [
             { element: file, keyframes: [{translate: '-9px -16px'}, {translate: '0 0'}], options: {duration: 710, easing: out} },
-            { element: receiver, keyframes: [{translate: '0 0'}, {translate: '0 2px'}, {translate: '0 0'}], options: {duration: 290, delay: 480, easing: move} },
+            { element: tray, keyframes: [{translate: '0 0'}, {translate: '0 2px'}, {translate: '0 0'}], options: {duration: 290, delay: 480, easing: move} },
           ] : []),
           {element:label,keyframes:[{opacity:0},{opacity:1}],options:{duration:150,delay:500}},
         ]);
