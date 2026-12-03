@@ -4,7 +4,7 @@
   "dist": "apps/site/dist",
   "logo": "assets/logo/cloakdrop-mark-light.svg",
   "output": "assets/social/og.png",
-  "artwork": ".drop-pixel, .drop-pixel-type",
+  "artwork": ".drop-glass-file, .drop-receiver, .drop-pixel-type",
   "headline": [
     "Your downloads.",
     "Under control."
@@ -13,7 +13,7 @@
     "A native download manager for Mac.",
     "Parallel transfers. Saved progress."
   ],
-  "artAlt": "Teal square pixels forming a file.",
-  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. Teal square pixels forming a file.",
-  "imagePath": "/og.png?v=air-icons-20261201"
+  "artAlt": "A teal glass file settles into CloakDrop\u2019s rounded water receiver beneath its download arrow.",
+  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. A teal glass file settles into CloakDrop\u2019s rounded water receiver beneath its download arrow.",
+  "imagePath": "/og.png?v=c2b0a991cce3"
 }

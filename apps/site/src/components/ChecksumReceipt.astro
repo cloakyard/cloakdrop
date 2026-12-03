@@ -1,0 +1,77 @@
+---
+import { pixelForms } from '../lib/pixelForms';
+
+// Print the same sample fragment twice, on the downloaded ISO and on its receipt.
+const fragment = '7a46…b219';
+const iso = pixelForms.find((form) => form.name === 'ISO')!;
+const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
+  cell === '#' ? `M${x * 3} ${y * 3}h2.3v2.3h-2.3z` : '',
+)).join('');
+---
+<svg class="checksum-proof" viewBox="0 0 336 178" role="img" aria-labelledby="checksum-title checksum-description" focusable="false">
+  <title id="checksum-title">An ISO file and its matching checksum receipt</title>
+  <desc id="checksum-description">The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, {fragment}. A check on the receipt confirms the match.</desc>
+  <g class="checksum-file">
+    <image class="glass-face" href="/glass/file.webp" x="9" y="0" width="147" height="177" />
+    <text class="file-label" x="38" y="34">ISO</text>
+    <path class="disc-pixels" d={disc} transform="translate(38 40) scale(.47)" />
+    <image class="receipt-receiver" href="/glass/receiver.svg" x="84" y="29" width="39" height="42" />
+    <text class="fingerprint" x="82" y="141" text-anchor="middle">{fragment}</text>
+  </g>
+  <path class="alignment" d="M157 136h14" />
+  <g class="checksum-receipt">
+    <image class="glass-face" href="/glass/receipt.webp" x="168" y="1" width="148" height="176" preserveAspectRatio="none" />
+    <text class="receipt-heading" x="186" y="64">Receipt</text>
+    <g class="verified" transform="translate(282 58)">
+      <circle r="10" /><path class="receipt-check" d="m-4.8 0 3.2 3.4 6.4-7.1" />
+    </g>
+    <path class="receipt-rule" d="M186 79h105" />
+    <text class="algorithm" x="186" y="104">SHA-256</text>
+    <text class="fingerprint" x="186" y="141">{fragment}</text>
+  </g>
+</svg>
+<style>
+  .checksum-proof {
+    display: block;
+    width: 100%;
+    max-width: 29rem;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+    font-family: var(--air-font);
+    fill: var(--paper-ink);
+    --paper-ink: color-mix(in srgb, var(--air-paper-ink) 80%, var(--air-light-cloakdrop));
+    --paper-line: color-mix(in srgb, var(--air-light-cloakdrop) 65%, var(--air-line));
+  }
+  .glass-face { filter: url(#drop-glass); }
+  .disc-pixels { fill: var(--paper-ink); }
+  .file-label, .algorithm { font-size: 13px; font-weight: 600; fill: var(--paper-ink); }
+  .receipt-rule { stroke: var(--paper-line); }
+  .alignment { fill: none; stroke: var(--paper-ink); stroke-dasharray: 2 4; }
+  .receipt-heading { font-size: 16px; font-weight: 550; }
+  .fingerprint { font-family: ui-monospace, monospace; font-size: 15px; fill: var(--paper-ink); }
+  .verified circle { fill: var(--paper-ink); }
+  .verified path { fill: none; stroke: white; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .checksum-proof[data-align] { view-timeline: --checksum-arrival block; }
+    :global(#verification:not(:target)) .checksum-proof[data-align] .checksum-receipt {
+      animation: align-receipt 1ms linear both;
+      animation-range: entry 45% entry 76%;
+    }
+    :global(#verification:not(:target)) .checksum-proof[data-align] .receipt-check {
+      animation: sign-receipt 1ms ease-out both;
+      animation-range: entry 76% entry 94%;
+    }
+    :global(#verification:not(:target)) .checksum-proof[data-align] :is(.checksum-receipt, .receipt-check) {
+      animation-timeline: --checksum-arrival;
+    }
+    @keyframes align-receipt { from { transform: translate(14px,-12px) rotate(2deg); } to { transform: none; } }
+    @keyframes sign-receipt { from { opacity: 0; } to { opacity: 1; } }
+  }
+  @media (forced-colors: active) {
+    .checksum-proof { forced-color-adjust: none; --paper-ink: CanvasText; --paper-line: CanvasText; fill: CanvasText; }
+    .glass-face { opacity: .25; filter: grayscale(1); }
+    .disc-pixels { fill: CanvasText; }
+    .verified path { stroke: Canvas; }
+  }
+</style>

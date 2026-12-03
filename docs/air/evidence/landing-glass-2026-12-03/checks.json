@@ -1,0 +1,523 @@
+{
+  "baseline": {
+    "htmlGzipBytes": 7250,
+    "linkedJsCssGzipBytes": 12868,
+    "linkedFiles": 2
+  },
+  "current": {
+    "htmlGzipBytes": 8109,
+    "linkedJsCssGzipBytes": 15077,
+    "linkedFiles": 3
+  },
+  "glassAssets": {
+    "file.webp": {
+      "bytes": 37056,
+      "sha256": "c17a8b44b6022b099514093c00b6d2c75a7318fbe8e3b2616de1fb2660db6fdb",
+      "brotliOrGzipApplies": false
+    },
+    "receipt.webp": {
+      "bytes": 25254,
+      "sha256": "3f09f0e9709617a5a2c09a5b80950c2d106e8bc1ab7ac118c44f38dc31d2df88",
+      "brotliOrGzipApplies": false
+    },
+    "receiver.svg": {
+      "bytes": 10752,
+      "sha256": "287ff8d56d5c633158ebfa2f6e001f1f764231d5d83ef50afbec35840d916549",
+      "brotliOrGzipApplies": true
+    }
+  },
+  "social": {
+    "bytes": 118621,
+    "sha256": "c2b0a991cce3f0e4bb39fbee43f8913a2b607dddf6d6f7eaf5ff6c4ee12c1fb3",
+    "revision": "/og.png?v=c2b0a991cce3"
+  },
+  "chapter": {
+    "chromium": [
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "light",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "dark",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "light",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "dark",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "light",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "dark",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "light",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "dark",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "light",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "dark",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "light",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "dark",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "light",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "dark",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "mode": "normal",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 5,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "offscreen"
+      },
+      {
+        "mode": "no-js",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+      },
+      {
+        "mode": "save",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "save-data"
+      },
+      {
+        "mode": "memory",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "constrained"
+      },
+      {
+        "mode": "forced",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "forced"
+      }
+    ],
+    "webkit": [
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "light",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "dark",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "light",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 19,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "dark",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 19,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "light",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "dark",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "light",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "dark",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "light",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "dark",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "light",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "dark",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "light",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "dark",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "mode": "normal",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 5,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "offscreen"
+      },
+      {
+        "mode": "no-js",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+      },
+      {
+        "mode": "save",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "save-data"
+      },
+      {
+        "mode": "memory",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file bears the download arrow and glass receiver. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "constrained"
+      }
+    ]
+  },
+  "fileTypeClearance": [
+    {
+      "driver": "chromium",
+      "width": 390,
+      "height": 844,
+      "labels": {
+        "FILE": 57.14,
+        "PKG": 57.14,
+        "ISO": 57.14,
+        "ZIP": 57.14
+      }
+    },
+    {
+      "driver": "chromium",
+      "width": 320,
+      "height": 568,
+      "labels": {
+        "FILE": 57.14,
+        "PKG": 57.14,
+        "ISO": 57.14,
+        "ZIP": 57.14
+      }
+    },
+    {
+      "driver": "chromium",
+      "width": 844,
+      "height": 390,
+      "labels": {
+        "FILE": 47.5,
+        "PKG": 47.5,
+        "ISO": 47.5,
+        "ZIP": 47.5
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 390,
+      "height": 844,
+      "labels": {
+        "FILE": 57.14,
+        "PKG": 57.14,
+        "ISO": 57.14,
+        "ZIP": 57.14
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 844,
+      "height": 390,
+      "labels": {
+        "FILE": 47.5,
+        "PKG": 47.5,
+        "ISO": 47.5,
+        "ZIP": 47.5
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 320,
+      "height": 568,
+      "labels": {
+        "FILE": 57.14,
+        "PKG": 57.14,
+        "ISO": 57.14,
+        "ZIP": 57.14
+      }
+    }
+  ]
+}

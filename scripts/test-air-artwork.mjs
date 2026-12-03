@@ -10,7 +10,32 @@ await mkdir(parent, { recursive: true });
 const output = await mkdtemp(resolve(parent, "cloakdrop-air-artwork-"));
 console.log(`Evidence: ${output}`);
 const browser = await puppeteer.launch({executablePath:process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless:true});
-const evidence = {layouts:[],forms:[],lifecycle:[],errors:[]};
+const evidence = {layouts:[],forms:[],lifecycle:[],proof:[],errors:[]};
+
+async function checkReceipt(page, width, height) {
+  await page.setViewport({ width, height });
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.checksum-proof[data-align]');
+  const poses = await page.evaluate(async () => {
+    const proof = document.querySelector('.checksum-proof');
+    const receipt = proof.querySelector('.checksum-receipt');
+    const check = proof.querySelector('.receipt-check');
+    const frames = [];
+    for (const fraction of [.35, .60, .72, .82, .98, .60]) {
+      const box = proof.getBoundingClientRect();
+      scrollTo({ top: scrollY + box.top - innerHeight + box.height * fraction, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      frames.push({ offset: new DOMMatrix(getComputedStyle(receipt).transform).e, ink: Number(getComputedStyle(check).opacity) });
+    }
+    return frames;
+  });
+  assert.ok(poses[0].offset > poses[1].offset && poses[1].offset > poses[2].offset);
+  assert.equal(poses[1].ink, 0, 'The receipt should align before its check appears');
+  assert.ok(poses[3].offset < .1 && poses[3].ink > 0 && poses[3].ink < 1, JSON.stringify(poses));
+  assert.deepEqual(poses.slice(4), [{offset:0,ink:1},{offset:0,ink:1}], 'A signed receipt stays signed on reverse');
+  evidence.proof.push({ width, height, poses });
+}
+
 try {
   const page = await browser.newPage();
   page.on("pageerror", e => evidence.errors.push(String(e)));
@@ -26,10 +51,12 @@ try {
           await new Promise(requestAnimationFrame);
           const art=document.querySelector(".drop-artwork");
           const b=art.getBoundingClientRect();
-          return {overflow:document.documentElement.scrollWidth>innerWidth+1,contained:b.left>=0&&b.right<=innerWidth+1,state:art.dataset.artState,count:art.querySelectorAll(".drop-pixel").length,animations:art.getAnimations({subtree:true}).length,hidden:art.querySelector(".drop-pixel-stage").getAttribute("aria-hidden"),replayHidden:art.querySelector(".air-artwork-replay").hidden};
+          const clearance = art.querySelector('.drop-pixel-stage').getBoundingClientRect().bottom - art.querySelector('.drop-pixel-type').getBoundingClientRect().bottom;
+          return {clearance,overflow:document.documentElement.scrollWidth>innerWidth+1,contained:b.left>=0&&b.right<=innerWidth+1,state:art.dataset.artState,count:art.querySelectorAll(".drop-pixel").length,animations:art.getAnimations({subtree:true}).length,hidden:art.querySelector(".drop-pixel-stage").getAttribute("aria-hidden"),replayHidden:art.querySelector(".air-artwork-replay").hidden};
         },font);
         assert.equal(state.overflow,false,JSON.stringify({width,height,theme,font,state}));
         assert.equal(state.contained,true);
+        assert.ok(state.clearance >= 6, `Clipped file type at ${width}×${height}, font ${font}`);
         assert.equal(state.state,"reduced");
         assert.equal(state.count,149);
         assert.equal(state.animations,0);
@@ -119,8 +146,10 @@ try {
       await p.goBack({waitUntil:"domcontentloaded"});
       await p.waitForSelector(".drop-artwork");
       assert.equal(await p.$$eval(".drop-artwork button", buttons=>buttons.length===1 && buttons[0].className==="air-artwork-replay"),true);
+      for (const [width,height] of [[390,844],[1280,720]]) await checkReceipt(p,width,height);
       evidence.lifecycle.push("all silhouettes; fixed actions; no separate controls; finite rest; hidden time frozen; offscreen; live reduced-motion settle; privacy/back");
     } else {
+      assert.ok(await p.$eval('.checksum-proof', proof => !proof.hasAttribute('data-align') && getComputedStyle(proof.querySelector('.receipt-check')).opacity === '1'));
       assert.equal(await p.$eval(".air-artwork-replay", b=>b.hidden),true);
       if(mode!=="no-js") await p.waitForFunction(mode=>document.querySelector(".drop-artwork").dataset.artState===mode,{},mode);
       assert.equal(await p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).length),0);

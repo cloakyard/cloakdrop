@@ -122,8 +122,15 @@ summary:focus-visible {
   font-size: var(--air-text-label);
 }
 .hero {
-  padding-top: var(--air-space-64);
-  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--air-space-48);
+  align-items: center;
+  padding-block: var(--air-space-64) var(--air-space-32);
+}
+.hero .drop-artwork {
+  align-self: start;
+  margin-top: var(--air-space-32);
 }
 .hero h1 {
   margin-top: var(--air-space-24);
@@ -137,14 +144,13 @@ summary:focus-visible {
 }
 .hero-lead {
   max-width: 34rem;
-  margin: var(--air-space-24) auto 0;
+  margin-top: var(--air-space-24);
   color: var(--air-ink-secondary);
   text-wrap: pretty;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--air-space-12);
   margin-top: var(--air-space-24);
 }
@@ -158,6 +164,7 @@ summary:focus-visible {
   margin-top: var(--air-space-4);
 }
 .drop-pixel-stage {
+  text-align: center;
   position: relative;
   width: 100%;
   height: 320px;
@@ -173,9 +180,21 @@ summary:focus-visible {
   left: 50%;
   transform: translateX(-50%);
 }
+.drop-file-body { position: absolute; inset: 0; transform: translate(-48px,-25px) rotate(-9deg) scale(.82); }
+.drop-receiver { position: absolute; width: 173px; height: auto; left: 139px; top: 120px; }
+.drop-glass-file {
+  position: absolute;
+  inset: 10px auto auto 44px;
+  width: 232px;
+  height: auto;
+  filter: url(#drop-glass) drop-shadow(1px 3px 2px color-mix(in srgb, var(--air-paper-ink) 17%, transparent));
+}
 .drop-pixels {
   position: absolute;
   inset: 0;
+  color: color-mix(in srgb, var(--air-paper-ink) 53%, var(--air-light-cloakdrop));
+  transform-origin: top left;
+  transform: translate(61px, 8px) scale(.51);
 }
 .drop-pixel {
   position: absolute;
@@ -187,13 +206,12 @@ summary:focus-visible {
 }
 .drop-pixel-type {
   position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  font-size: var(--air-text-label);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--air-ink-secondary);
+  top: 230px;
+  left: 70px;
+  right: 70px;
+  color: color-mix(in srgb, var(--air-paper-ink) 90%, var(--air-light-cloakdrop));
+  font: 650 20px/1.3 var(--air-font-mono);
+  letter-spacing: 0.08em;
 }
 .product-preview {
   max-width: 1024px;
@@ -244,7 +262,7 @@ h3 {
 }
 .features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--air-space-32);
   margin-top: var(--air-space-32);
 }
@@ -253,6 +271,13 @@ h3 {
   min-width: 0;
   border-top: 1px solid var(--air-line);
   padding-block: var(--air-space-24);
+}
+#verification {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: var(--air-space-32);
 }
 .features h3 {
   margin-top: var(--air-space-16);
@@ -352,6 +377,7 @@ h3 {
   .download-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .hero { gap: var(--air-space-16); }
   .features {
     gap: 0;
   }
@@ -360,6 +386,10 @@ h3 {
   }
 }
 @container (max-width: 40rem) {
+  .hero, #verification { grid-template-columns: minmax(0, 1fr); }
+  .hero .drop-artwork { margin-top: 0; }
+  #verification { row-gap: var(--air-space-16); }
+
   .frame {
     padding-inline: var(--air-space-16);
   }
@@ -411,11 +441,11 @@ h3 {
     margin-top: var(--air-space-16);
   }
   .drop-pixel-stage {
-    height: 288px;
+    height: 200px;
   }
   .drop-pixel-plane {
-    top: -8px;
-    transform: translateX(-50%) scale(0.9);
+    top: -57px;
+    transform: translateX(-50%) scale(0.62);
   }
   .product-preview picture {
     padding: var(--air-space-8);
@@ -437,8 +467,8 @@ h3 {
     height: 160px;
   }
   .drop-pixel-plane {
-    top: -80px;
-    transform: translateX(-50%) scale(0.5);
+    top: -79px;
+    transform: translateX(-50%) scale(0.49);
   }
   .hero {
     padding-top: var(--air-space-16);
@@ -456,4 +486,10 @@ h3 {
   .drop-pixel-stage {
     color: CanvasText;
   }
+}
+
+@media (forced-colors: active) {
+  .drop-glass-file { filter: grayscale(1); }
+  .drop-pixels, .drop-pixel-type { color: CanvasText; }
+  .drop-pixel { forced-color-adjust: none; }
 }

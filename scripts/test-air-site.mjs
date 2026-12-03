@@ -174,10 +174,33 @@ async function setup(width, height, theme, root = 16) {
   await page.evaluate(() => scrollTo(0, 0));
 }
 async function contrast() {
-  return page.evaluate(() => {
-    const rgb = (c) => {
-      const a = c.match(/[\d.]+/g)?.map(Number);
-      return a && a.length >= 3 ? a : null;
+  // The file type is printed on a translucent image. Sample its actual backing
+  // with the lettering hidden, including glass texture and the page behind it.
+  const type = await page.$(".drop-pixel-type");
+  let glass = null;
+  if (type) {
+    const clip = await type.evaluate((label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const { left, top, width, height } = range.getBoundingClientRect();
+      label.style.visibility = "hidden";
+      return { x: left + scrollX, y: top + scrollY, width, height };
+    });
+    try {
+      glass = await page.screenshot({ clip, encoding: "base64" });
+    } finally {
+      await type.evaluate((label) => label.style.removeProperty("visibility"));
+    }
+  }
+  return page.evaluate(async (glass) => {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const rgb = (colour) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = colour;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, a / 255];
     };
     const lum = (c) =>
       c
@@ -187,6 +210,21 @@ async function contrast() {
           return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
         })
         .reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
+    let glassLuminance = null;
+    if (glass) {
+      const image = new Image();
+      image.src = "data:image/png;base64," + glass;
+      await image.decode();
+      canvas.width = image.width;
+      canvas.height = image.height;
+      context.drawImage(image, 0, 0);
+      const {data} = context.getImageData(0, 0, image.width, image.height);
+      const samples = [];
+      for (let pixel = 0; pixel < data.length; pixel += 4) samples.push(lum([...data.slice(pixel, pixel + 3)]));
+      samples.sort((a, b) => a - b);
+      // Keep the dark tenth percentile when checking dark ink on the material.
+      glassLuminance = samples[Math.floor(samples.length * .1)];
+    }
     let tested = 0;
     const failures = [];
     for (const node of document.querySelectorAll("body *")) {
@@ -210,14 +248,15 @@ async function contrast() {
       }
       const fg = rgb(style.color);
       if (!bg || !fg) continue;
-      const ratio = (Math.max(lum(bg), lum(fg)) + 0.05) / (Math.min(lum(bg), lum(fg)) + 0.05);
+      const backing = node.matches(".drop-pixel-type") && glassLuminance !== null ? glassLuminance : lum(bg);
+      const ratio = (Math.max(backing, lum(fg)) + 0.05) / (Math.min(backing, lum(fg)) + 0.05);
       const threshold = parseFloat(style.fontSize) >= 24 ? 3 : 4.5;
       tested++;
       if (ratio + 0.01 < threshold)
         failures.push({ text: node.textContent.slice(0, 70), ratio, threshold });
     }
     return { tested, failures };
-  });
+  }, glass);
 }
 try {
   page = await browser.newPage();

@@ -2,6 +2,7 @@
 import "../../../../docs/air/landing-reveal.css";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import GlassPigment from '../components/GlassPigment.astro';
 import Hero from '../components/Hero.astro';
 import Product from '../components/Product.astro';
 import Provenance from '../components/Provenance.astro';
@@ -12,6 +13,7 @@ import Footer from '../components/Footer.astro';
 <BaseLayout>
   <Header />
   <main id="main" tabindex="-1">
+    <GlassPigment />
     <Hero />
     <Product />
     <Provenance />
@@ -22,6 +24,30 @@ import Footer from '../components/Footer.astro';
 
 <script>
   import { mountLandingReveals } from "../../../../docs/air/landing-reveal.mjs";
-  const main = document.getElementById("main");
-  if (main) mountLandingReveals(main);
+  const main = document.getElementById('main');
+  if (main && mountLandingReveals(main, { followReadingLine: true })) {
+    const proof = main.querySelector<SVGSVGElement>('.checksum-proof');
+    const artwork = main.querySelector<HTMLElement>('.air-artwork');
+    // A deep link sees the finished proof. Only a reader approaching from
+    // above sees the pieces settle; passing the scene retires its timeline.
+    if (proof && artwork && !location.hash && proof.getBoundingClientRect().top >= innerHeight &&
+        CSS.supports('animation-timeline', 'view()')) {
+      const finish = () => {
+        proof.removeAttribute('data-align');
+        arrival.disconnect();
+        preferences.disconnect();
+      };
+      const arrival = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= .94 || entry.boundingClientRect.bottom <= 0) finish();
+      }, { threshold: [0, .94] });
+      const respectPreference = () => {
+        if (['reduced','forced','save-data','constrained','unsupported','static'].includes(artwork.dataset.artState ?? '')) finish();
+      };
+      const preferences = new MutationObserver(respectPreference);
+      proof.setAttribute('data-align', '');
+      arrival.observe(proof);
+      preferences.observe(artwork, { attributes: true, attributeFilter: ['data-art-state'] });
+      respectPreference();
+    }
+  }
 </script>

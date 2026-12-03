@@ -42,7 +42,7 @@ export const product = {
     { label: 'Video & audio', title: 'Keep what you came for.',
       body: 'Browse inside CloakDrop or paste a supported page. Choose video quality, audio, and available subtitles, then let the app handle the transfer.',
       detail: 'Direct media, HLS, and DASH. Availability depends on the site; DRM media is excluded.' },
-    { label: 'Integrity & files', title: 'Finish with confidence.',
+    { id: 'verification', label: 'Integrity & files', title: 'Finish with confidence.',
       body: 'Verify an available checksum before an ordinary file is saved. Keep a local receipt and leave existing files intact.',
       detail: 'Categories and routing rules put completed downloads where they belong.' },
   ],

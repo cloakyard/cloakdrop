@@ -1,0 +1,18 @@
+---
+// Cloakyard's cutouts carry their bevels, etching and frost in luminance and their silhouette in alpha.
+const toneCurve = '0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985';
+---
+<svg class="glass-pigment" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="drop-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 0 1" />
+      <feComponentTransfer result="engraving">
+        <feFuncR type="table" tableValues={toneCurve} /><feFuncG type="table" tableValues={toneCurve} /><feFuncB type="table" tableValues={toneCurve} />
+      </feComponentTransfer>
+      <feFlood flood-color="var(--air-light-cloakdrop)" result="pigment" />
+      <feBlend in="engraving" in2="pigment" mode="hard-light" />
+      <feComposite in2="SourceAlpha" operator="in" />
+    </filter>
+  </defs>
+</svg>
+<style>.glass-pigment { position: absolute; pointer-events: none; }</style>
