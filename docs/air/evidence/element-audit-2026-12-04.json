@@ -1,0 +1,68 @@
+{
+  "product": "CloakDrop",
+  "date": "2026-12-04",
+  "airVersion": "1.8.13",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "appearances": [
+    "light",
+    "dark"
+  ],
+  "coverage": {
+    "publicRoutes": {
+      "/": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 168,
+        "obscuredFocusStops": 0
+      },
+      "/404.html": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 104,
+        "obscuredFocusStops": 0
+      },
+      "/privacy/": {
+        "axeScans": 8,
+        "unresolvedAutomatedViolations": 0,
+        "keyboardStopsChecked": 240,
+        "obscuredFocusStops": 0
+      }
+    },
+    "artwork": {
+      "Receiving tray": 8,
+      "Checksum": 8
+    }
+  },
+  "observations": [
+    "The installation group exposes its section label. Its release and site checks passed."
+  ],
+  "artworkLifecycle": "Movement, settled frame, replay, reduced motion and fallbacks were exercised in Chromium and WebKit.",
+  "build": {
+    "app": "cloakdrop",
+    "entrySHA256": "2d0dd6d5ed3b7ac0a2052ef3db79d95ab7a6b913c53f270ecb6ddec431448500",
+    "socialImageSHA256": "d2cbbe2b795c4a0cb48f5c83b00ab0b5639114d0f757afdd15ccc04a3d447ca1",
+    "policySHA256": "380dd98f510160672f02df29995d1cf45a5e27d1263df7faa618b721eaec151c"
+  },
+  "limits": [
+    "Physical devices, spoken assistive technology and voice control",
+    "Production routing, native Mac app interiors and external downloads",
+    "Live model inference; consent was declined and Ask PDF responses used controlled fixtures"
+  ]
+}

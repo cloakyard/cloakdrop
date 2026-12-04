@@ -4,7 +4,7 @@
   "dist": "apps/site/dist",
   "logo": "assets/logo/cloakdrop-mark-light.svg",
   "output": "assets/social/og.png",
-  "artwork": ".drop-pixel, .drop-pixel-type",
+  "artwork": ".drop-pixel-stage",
   "headline": [
     "Your downloads.",
     "Under control."
@@ -13,7 +13,7 @@
     "A native download manager for Mac.",
     "Parallel transfers. Saved progress."
   ],
-  "artAlt": "Teal square pixels forming a file.",
-  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. Teal square pixels forming a file.",
-  "imagePath": "/og.png?v=air-icons-20261201"
+  "artAlt": "A paper transfer ticket settles into a translucent teal catch tray with a stamped check.",
+  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. A paper transfer ticket settles into a translucent teal catch tray with a stamped check.",
+  "imagePath": "/og.png?v=d2cbbe2b795c"
 }

@@ -1,6 +1,7 @@
 ---
 import { resolve } from 'node:path';
 import { product, hero } from '../data/site';
+import ChecksumReceipt from './ChecksumReceipt.astro';
 import { readPngDimensions } from '../lib/heroGeometry';
 const shot = readPngDimensions(resolve(process.cwd(), 'public/hero.png'));
 ---
@@ -19,13 +20,20 @@ const shot = readPngDimensions(resolve(process.cwd(), 'public/hero.png'));
     <figcaption>Actual Mac app. Example library; displayed speeds are illustrative.</figcaption>
   </figure>
   <div class="features">
-    {product.features.map((feature) => (
-      <article data-air-reveal=""><span class="air-reveal-veil" aria-hidden="true"></span>
-        <p class="eyebrow">{feature.label}</p>
-        <h3>{feature.title}</h3>
-        <p>{feature.body}</p>
-        <p class="detail">{feature.detail}</p>
-      </article>
-    ))}
+    {product.features.map((feature) => {
+      const proof = 'id' in feature && feature.id === 'verification';
+      return (
+        <article id={proof ? feature.id : undefined} tabindex={proof ? -1 : undefined} aria-labelledby={proof ? 'verification-title' : undefined} data-air-reveal="">
+          <span class="air-reveal-veil" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">{feature.label}</p>
+            <h3 id={proof ? 'verification-title' : undefined}>{feature.title}</h3>
+            <p>{feature.body}</p>
+            <p class="detail">{feature.detail}</p>
+          </div>
+          {proof && <ChecksumReceipt />}
+        </article>
+      );
+    })}
   </div>
 </section>

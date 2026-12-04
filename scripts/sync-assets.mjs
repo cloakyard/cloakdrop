@@ -13,11 +13,13 @@
  *
  * Add a consumer by adding an entry to MANIFEST — `to` accepts multiple destinations.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// An older build generated a cropped mark here; exclude it from future static output.
+rmSync(resolve(ROOT, 'apps/site/public/glass/receiver.svg'), { force: true });
 
 /** source (relative to /assets) → one or more destinations (relative to repo root). */
 const MANIFEST = [

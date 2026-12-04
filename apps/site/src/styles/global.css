@@ -122,8 +122,15 @@ summary:focus-visible {
   font-size: var(--air-text-label);
 }
 .hero {
-  padding-top: var(--air-space-64);
-  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--air-space-48);
+  align-items: center;
+  padding-block: var(--air-space-64) var(--air-space-32);
+}
+.hero .drop-artwork {
+  align-self: start;
+  margin-top: var(--air-space-32);
 }
 .hero h1 {
   margin-top: var(--air-space-24);
@@ -137,14 +144,13 @@ summary:focus-visible {
 }
 .hero-lead {
   max-width: 34rem;
-  margin: var(--air-space-24) auto 0;
+  margin-top: var(--air-space-24);
   color: var(--air-ink-secondary);
   text-wrap: pretty;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--air-space-12);
   margin-top: var(--air-space-24);
 }
@@ -158,43 +164,10 @@ summary:focus-visible {
   margin-top: var(--air-space-4);
 }
 .drop-pixel-stage {
-  position: relative;
-  width: 100%;
-  height: 320px;
-  margin-top: var(--air-space-8);
-  color: var(--air-light-cloakdrop);
-  pointer-events: none;
-  overflow: clip;
+  display: block; inline-size: min(100%, 30rem); height: 320px; margin: 0 auto;
+  overflow: visible; pointer-events: none; forced-color-adjust: none;
 }
-.drop-pixel-plane {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.drop-pixels {
-  position: absolute;
-  inset: 0;
-}
-.drop-pixel {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-}
-.drop-pixel-type {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  font-size: var(--air-text-label);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--air-ink-secondary);
-}
+.drop-pixel-type { font: 600 11px ui-monospace, monospace; letter-spacing: .13em; }
 .product-preview {
   max-width: 1024px;
   margin: var(--air-space-32) auto;
@@ -244,7 +217,7 @@ h3 {
 }
 .features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--air-space-32);
   margin-top: var(--air-space-32);
 }
@@ -253,6 +226,13 @@ h3 {
   min-width: 0;
   border-top: 1px solid var(--air-line);
   padding-block: var(--air-space-24);
+}
+#verification {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: var(--air-space-32);
 }
 .features h3 {
   margin-top: var(--air-space-16);
@@ -301,26 +281,12 @@ h3 {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.not-found h1 {
-  margin: var(--air-space-16) 0 var(--air-space-24);
-  font-size: var(--air-text-section);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+.site-shell:has(> .not-found) {
+  display: flex;
+  flex-direction: column;
 }
-/* The source Markdown owns its title/date; the page header presents them once. */
-.air-policy-source > h1, .air-policy-source > h1 + p { display: none; }
 .not-found {
-  padding-block: var(--air-space-96);
-  min-height: 60svh;
-}
-.not-found > div {
-  max-width: 36rem;
-}
-.not-found p {
-  color: var(--air-ink-secondary);
-}
-.not-found .air-button {
-  margin-top: var(--air-space-24);
+  flex: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .desktop-nav a:hover,
@@ -352,6 +318,7 @@ h3 {
   .download-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .hero { gap: var(--air-space-16); }
   .features {
     gap: 0;
   }
@@ -360,6 +327,10 @@ h3 {
   }
 }
 @container (max-width: 40rem) {
+  .hero, #verification { grid-template-columns: minmax(0, 1fr); }
+  .hero .drop-artwork { margin-top: 0; }
+  #verification { row-gap: var(--air-space-16); }
+
   .frame {
     padding-inline: var(--air-space-16);
   }
@@ -411,20 +382,13 @@ h3 {
     margin-top: var(--air-space-16);
   }
   .drop-pixel-stage {
-    height: 288px;
-  }
-  .drop-pixel-plane {
-    top: -8px;
-    transform: translateX(-50%) scale(0.9);
+    height: 200px;
   }
   .product-preview picture {
     padding: var(--air-space-8);
   }
   .section {
     padding-block: var(--air-space-48);
-  }
-  .not-found {
-    padding-block: var(--air-space-64);
   }
 }
 @container (max-width: 22rem) {
@@ -436,10 +400,6 @@ h3 {
   .drop-pixel-stage {
     height: 160px;
   }
-  .drop-pixel-plane {
-    top: -80px;
-    transform: translateX(-50%) scale(0.5);
-  }
   .hero {
     padding-top: var(--air-space-16);
   }
@@ -449,11 +409,5 @@ h3 {
   .hero-lead,
   .hero-actions {
     margin-top: var(--air-space-16);
-  }
-}
-
-@media (forced-colors: active) {
-  .drop-pixel-stage {
-    color: CanvasText;
   }
 }

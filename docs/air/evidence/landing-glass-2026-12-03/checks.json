@@ -1,0 +1,545 @@
+{
+  "baseline": {
+    "htmlGzipBytes": 7250,
+    "linkedJsCssGzipBytes": 12868,
+    "linkedFiles": 2
+  },
+  "current": {
+    "htmlGzipBytes": 8202,
+    "linkedJsCssGzipBytes": 15064,
+    "linkedFiles": 3
+  },
+  "glassAssets": {
+    "download-tray.svg": {
+      "bytes": 3309,
+      "sha256": "eda3e480520aab54f0dcb8f7d1c0d353f32bf157875c3bb687de4308c917eb23",
+      "brotliOrGzipApplies": true
+    },
+    "file.webp": {
+      "bytes": 37056,
+      "sha256": "c17a8b44b6022b099514093c00b6d2c75a7318fbe8e3b2616de1fb2660db6fdb",
+      "brotliOrGzipApplies": false
+    },
+    "receipt.webp": {
+      "bytes": 25254,
+      "sha256": "3f09f0e9709617a5a2c09a5b80950c2d106e8bc1ab7ac118c44f38dc31d2df88",
+      "brotliOrGzipApplies": false
+    }
+  },
+  "phoneArtNeutrality": {
+    "light-hero": {
+      "visiblePixels": 16951,
+      "neutralPercent": 98.64,
+      "distinctColorPercent": 0.29
+    },
+    "light-chapter": {
+      "visiblePixels": 45650,
+      "neutralPercent": 99.03,
+      "distinctColorPercent": 0.67
+    },
+    "dark-hero": {
+      "visiblePixels": 17238,
+      "neutralPercent": 98.74,
+      "distinctColorPercent": 0.29
+    },
+    "dark-chapter": {
+      "visiblePixels": 46795,
+      "neutralPercent": 99.05,
+      "distinctColorPercent": 0.89
+    }
+  },
+  "social": {
+    "bytes": 102586,
+    "sha256": "50ba1df30bf14d751cfcf34f34b346c5c861aa5366ccebb85ec83d9a46dea5fb",
+    "revision": "/og.png?v=50ba1df30bf1"
+  },
+  "chapter": {
+    "chromium": [
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "light",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "dark",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "light",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "dark",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "light",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "dark",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "light",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "dark",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "light",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "dark",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "light",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "dark",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "light",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "dark",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "mode": "normal",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 5,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "offscreen"
+      },
+      {
+        "mode": "no-js",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+      },
+      {
+        "mode": "save",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "save-data"
+      },
+      {
+        "mode": "memory",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "constrained"
+      },
+      {
+        "mode": "forced",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "forced"
+      }
+    ],
+    "webkit": [
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "light",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "scheme": "dark",
+        "heroCTA": [
+          371,
+          415
+        ],
+        "art": 288,
+        "minPrintedHeight": 15,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "light",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 19,
+        "tab": "verification"
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "scheme": "dark",
+        "heroCTA": [
+          346,
+          390
+        ],
+        "art": 358,
+        "minPrintedHeight": 19,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "light",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "scheme": "dark",
+        "heroCTA": [
+          327,
+          371
+        ],
+        "art": 382,
+        "minPrintedHeight": 20,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "light",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "scheme": "dark",
+        "heroCTA": [
+          394,
+          438
+        ],
+        "art": 344,
+        "minPrintedHeight": 18,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "light",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "scheme": "dark",
+        "heroCTA": [
+          424,
+          464
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "light",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "scheme": "dark",
+        "heroCTA": [
+          428,
+          468
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "light",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "scheme": "dark",
+        "heroCTA": [
+          431,
+          471
+        ],
+        "art": 464,
+        "minPrintedHeight": 24,
+        "tab": "verification"
+      },
+      {
+        "mode": "normal",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 5,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "offscreen"
+      },
+      {
+        "mode": "no-js",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match."
+      },
+      {
+        "mode": "save",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "save-data"
+      },
+      {
+        "mode": "memory",
+        "state": "",
+        "visible": true,
+        "focus": "verification",
+        "early": 0,
+        "text": "The file shows three received blocks. Both show the same sample SHA-256 fragment, 7a46\u2026b219. A check on the receipt confirms the match.",
+        "art": "constrained"
+      }
+    ]
+  },
+  "fileTypeClearance": [
+    {
+      "driver": "chromium",
+      "width": 390,
+      "height": 844,
+      "labels": {
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
+      }
+    },
+    {
+      "driver": "chromium",
+      "width": 320,
+      "height": 568,
+      "labels": {
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
+      }
+    },
+    {
+      "driver": "chromium",
+      "width": 844,
+      "height": 390,
+      "labels": {
+        "FILE": 73.1,
+        "PKG": 73.1,
+        "ISO": 73.1,
+        "ZIP": 73.1
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 844,
+      "height": 390,
+      "labels": {
+        "FILE": 73.1,
+        "PKG": 73.1,
+        "ISO": 73.1,
+        "ZIP": 73.1
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 390,
+      "height": 844,
+      "labels": {
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
+      }
+    },
+    {
+      "driver": "webkit",
+      "width": 320,
+      "height": 568,
+      "labels": {
+        "FILE": 89.53,
+        "PKG": 89.53,
+        "ISO": 89.53,
+        "ZIP": 89.53
+      }
+    }
+  ]
+}

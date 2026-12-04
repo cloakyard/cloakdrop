@@ -3,14 +3,42 @@ import { pixelForms, pixelPoints } from '../lib/pixelForms';
 const points = pixelPoints(pixelForms[0].rows);
 ---
 <div class="drop-artwork air-artwork">
-  <div class="drop-pixel-stage" aria-hidden="true">
-    <div class="drop-pixel-plane">
-      <div class="drop-pixels">
-        {points.map((point, i) => <span class="drop-pixel" style={`transform:translate(${point.x}px,${point.y}px);opacity:${.62 + ((i * 17) % 29) / 100}`} />)}
-      </div>
-      <span class="drop-pixel-type">FILE</span>
-    </div>
-  </div>
+  <svg viewBox="0 0 376 288" class="drop-pixel-stage" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="drop-basin" d="M46 167q0-8 12-9l250-8q13 0 13 10l-2 31c-3 32-30 51-55 54l-125 12c-35 3-72-10-85-34-6-12-9-41-8-56Z"/>
+      <clipPath id="drop-waterline"><use href="#drop-basin"/></clipPath>
+    </defs>
+    <g filter="url(#drop-contact)">
+      <path d="M48 163q4-13 21-17l56-14q7-2 22-2l143 1q16 1 22 12l8 17-53 26-168 9Z" fill="url(#drop-water)" stroke="#80b2ae" stroke-width="1.5"/>
+      <path d="m58 158 72-18q8-2 17-2l139 2" fill="none" stroke="#f0fffb" stroke-width="2.5"/>
+      <g class="drop-file-body" id="drop-transfer-file">
+        <g transform="translate(102 26) rotate(-7 76 91) scale(1.5)">
+          <use href="#drop-ticket-stock"/>
+          <text x="10" y="23" fill="#244c50" font-family="Georgia, serif" font-size="11.6">Atlas</text>
+          <g transform="translate(5 10) scale(.30)" fill="#28656d"><g class="drop-pixels">
+            {points.map((point, i) => <rect class="drop-pixel" width="6.3" height="6.3" style={`transform:translate(${point.x}px,${point.y}px);opacity:${.62 + ((i * 17) % 29) / 100}`}/>)}
+          </g></g>
+          <text x="80" y="23" text-anchor="end" class="drop-pixel-type" color="#24494c" fill="currentColor">FILE</text>
+          <path d="M16 108h74m-74 8h53" stroke="#91a49b" stroke-linecap="round" stroke-width="1.3"/>
+        </g>
+      </g>
+      <g class="drop-tray">
+        <g clip-path="url(#drop-waterline)">
+          <use href="#drop-basin" fill="#88b9b9" fill-opacity=".65"/>
+          <use href="#drop-transfer-file" transform="translate(1.4 2.6)" filter="url(#drop-soft)"/>
+          <use href="#drop-basin" fill="url(#drop-water)"/>
+          <use href="#drop-basin" filter="url(#drop-grain)" opacity=".075"/>
+        </g>
+        <use href="#drop-basin" fill="none" stroke="url(#drop-edge)" stroke-width="2.2"/>
+        <path d="M49 166q0-5 11-6l244-8" fill="none" stroke="#f7fffc" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M61 217q22 39 78 35l122-12q32-3 49-25" fill="none" stroke="#e7fcf5" opacity=".67" stroke-width="2"/>
+        <path d="M53 172q1 25 10 39" fill="none" stroke="#fff" stroke-opacity=".40" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(264 202) skewY(-4)" fill="none" stroke="#326970" stroke-linecap="round" stroke-linejoin="round">
+          <circle r="10" stroke-width="1.2"/><path d="m-4.4 0 3 3.2 5.9-7" stroke-width="1.8"/>
+        </g>
+      </g>
+    </g>
+  </svg>
   <button class="air-artwork-replay" type="button" aria-label="Replay CloakDrop animation" hidden />
 </div>
 
@@ -19,16 +47,20 @@ const points = pixelPoints(pixelForms[0].rows);
   import { pixelForms, pixelPoints } from '../lib/pixelForms';
 
   const root = document.querySelector<HTMLElement>('.drop-artwork')!;
-  const cloud = root.querySelector<HTMLElement>('.drop-pixels')!;
-  const label = root.querySelector<HTMLElement>('.drop-pixel-type')!;
+  const cloud = root.querySelector<SVGGElement>('.drop-pixels')!;
+  const label = root.querySelector<SVGTextElement>('.drop-pixel-type')!;
+  const file = root.querySelector<SVGGElement>('.drop-file-body')!;
+  const tray = root.querySelector<SVGGElement>('.drop-tray')!;
   const transform = (x: number, y: number) => `translate(${x}px,${y}px)`;
   let currentForm = 0;
   function paint(index: number) {
     currentForm = index;
     const form = pixelForms[index];
     const pixels = pixelPoints(form.rows).map((point, i) => {
-      const element = document.createElement('span');
-      element.className = 'drop-pixel';
+      const element = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      element.setAttribute('class', 'drop-pixel');
+      element.setAttribute('width', '6.3');
+      element.setAttribute('height', '6.3');
       element.style.transform = transform(point.x, point.y);
       const opacity = .62 + ((i * 17) % 29) / 100;
       element.style.opacity = String(opacity);
@@ -61,6 +93,12 @@ const points = pixelPoints(pixelForms[0].rows);
               options: {duration:720, delay:(23-point.row)*3+((i*29)%10)},
             };
           }),
+          // The initial file meets the tray as the final pixels arrive.
+          // Subsequent forms change in place inside the seated glass.
+          ...(index === 0 ? [
+            { element: file, keyframes: [{translate: '-9px -16px'}, {translate: '0 0'}], options: {duration: 710, easing: out} },
+            { element: tray, keyframes: [{translate: '0 0'}, {translate: '0 2px'}, {translate: '0 0'}], options: {duration: 290, delay: 480, easing: move} },
+          ] : []),
           {element:label,keyframes:[{opacity:0},{opacity:1}],options:{duration:150,delay:500}},
         ]);
         // One bounded sequence: under five seconds, then the final file stays still.

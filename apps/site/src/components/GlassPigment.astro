@@ -1,0 +1,28 @@
+<svg class="glass-pigment" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="drop-paper" x2=".85" y2="1">
+      <stop stop-color="#fffef7"/><stop offset=".6" stop-color="#f8f6eb"/><stop offset="1" stop-color="#e2e2d8"/>
+    </linearGradient>
+    <linearGradient id="drop-water" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#ecfffc" stop-opacity=".70"/><stop offset=".30" stop-color="#c5e9e4" stop-opacity=".77"/>
+      <stop offset=".70" stop-color="#99ccca" stop-opacity=".81"/><stop offset="1" stop-color="#67a3a9" stop-opacity=".90"/>
+    </linearGradient>
+    <linearGradient id="drop-edge" x2=".85" y2=".8">
+      <stop stop-color="#ebfffb"/><stop offset=".26" stop-color="#a5d4cf"/><stop offset=".6" stop-color="#579596"/><stop offset="1" stop-color="#285d68"/>
+    </linearGradient>
+    <filter id="drop-soft" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <filter id="drop-contact" x="-.15" y="-.16" width="1.32" height="1.38"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#193c44" flood-opacity=".20"/></filter>
+    <filter id="drop-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <path id="drop-file-stock" d="M4 0h82l20 20v111q0 4-4 4H4q-4 0-4-4V4q0-4 4-4Z"/>
+    <g id="drop-ticket-stock">
+      <use href="#drop-file-stock" fill="url(#drop-paper)" stroke="#b6beb4" stroke-width=".9"/>
+      <path d="m86 0 20 20H89q-3 0-3-3Z" fill="#bfd9d4" stroke="#9abdb7" stroke-width=".7"/>
+      <path d="M9 9h22" stroke="#3b8986" stroke-width="2.8"/>
+      <path d="M9 31h85" stroke="#c5ccc0" stroke-width=".75"/>
+    </g>
+  </defs>
+</svg>
+<style>.glass-pigment { position: absolute; pointer-events: none; }</style>

@@ -1,0 +1,70 @@
+---
+import { pixelForms } from '../lib/pixelForms';
+
+// Print the same sample fragment twice, on the downloaded ISO and on its receipt.
+import { createHash } from 'node:crypto';
+const digest = createHash('sha256').update('CloakDrop transfer example\n').digest('hex');
+const fragment = digest.slice(0, 4) + '…' + digest.slice(-4);
+const iso = pixelForms.find((form) => form.name === 'ISO')!;
+const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
+  cell === '#' ? `M${x * 3} ${y * 3}h2.3v2.3h-2.3z` : '',
+)).join('');
+---
+<figure class="checksum-example">
+  <svg class="checksum-proof" viewBox="0 0 360 220" role="img" aria-labelledby="checksum-title checksum-description" focusable="false">
+    <title id="checksum-title">An ISO file with its matching checksum receipt</title>
+    <desc id="checksum-description">The two paper slips show the same illustrative SHA-256 fragment, {fragment}.</desc>
+    <g filter="url(#drop-contact)">
+      <g transform="translate(29 21) rotate(-7 70 86) scale(1.25)">
+        <use href="#drop-ticket-stock"/>
+        <text x="10" y="23" class="slip-title">Atlas</text><text x="76" y="23" text-anchor="end" class="format">ISO</text>
+        <path d={disc} transform="translate(24 37) scale(.78)" fill="#387075"/>
+        <path d="M8 105h90" stroke="#c5ccc0"/>
+        <text x="53" y="120" text-anchor="middle" class="digest">{fragment}</text>
+      </g>
+      <g class="checksum-receipt"><g transform="translate(165 40) rotate(4 73 73)">
+        <path d="M4 0h143q4 0 4 4v152l-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-7-3V4q0-4 4-4Z" fill="url(#drop-paper)" stroke="#bdc4b9"/>
+        <text x="15" y="34" class="receipt-title">Receipt</text>
+        <path d="M15 47h120m-120 56h120" stroke="#c7cabe"/>
+        <text x="15" y="69" class="format">SHA-256</text>
+        <text x="15" y="91" class="digest">{fragment}</text>
+        <text x="15" y="128" class="slip-title">Verified</text>
+        <g transform="translate(119 123)"><circle r="14" fill="url(#drop-water)" stroke="url(#drop-edge)" stroke-width="1.7"/><path class="receipt-check" d="m-6 0 4 4 8-9" stroke="#255e61" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g></g>
+    </g>
+  </svg>
+  <figcaption><details class="digest-disclosure">
+    <summary>Compare sample checksums</summary>
+    <dl>{['Published SHA-256', 'Downloaded file'].map(label => <div><dt>{label}</dt><dd><code>{digest}</code></dd></div>)}</dl>
+  </details></figcaption>
+</figure>
+<style>
+  .checksum-example { width: min(100%, 27rem); margin: 0 auto; }
+  .checksum-proof { display: block; width: 100%; height: auto; forced-color-adjust: none; }
+  .checksum-proof text { fill: #24494c; }
+  .slip-title { font: 12px Georgia, serif; }
+  .receipt-title { font: 25px Georgia, serif; }
+  .digest { font: 600 12px ui-monospace, monospace; }
+  .format { font: 600 9px ui-monospace, monospace; letter-spacing: .09em; }
+  .digest-disclosure { margin: 0 auto; max-width: 21rem; color: var(--air-ink-secondary); font-size: var(--air-text-label); }
+  .digest-disclosure summary { width: fit-content; min-height: 44px; padding-block: 12px; cursor: pointer; color: var(--air-ink); }
+  .digest-disclosure dl { border-inline-start: 2px solid var(--air-line); padding-inline-start: var(--air-space-12); }
+  .digest-disclosure dl div + div { margin-top: var(--air-space-12); }
+  .digest-disclosure dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .checksum-proof[data-align] { view-timeline: --checksum-arrival block; }
+    :global(#verification:not(:target)) .checksum-proof[data-align] .checksum-receipt {
+      animation: align-receipt 1ms linear both;
+      animation-range: entry 45% entry 76%;
+    }
+    :global(#verification:not(:target)) .checksum-proof[data-align] .receipt-check {
+      animation: sign-receipt 1ms ease-out both;
+      animation-range: entry 76% entry 94%;
+    }
+    :global(#verification:not(:target)) .checksum-proof[data-align] :is(.checksum-receipt, .receipt-check) {
+      animation-timeline: --checksum-arrival;
+    }
+    @keyframes align-receipt { from { transform: translate(14px,-12px) rotate(2deg); } to { transform: none; } }
+    @keyframes sign-receipt { from { opacity: 0; } to { opacity: 1; } }
+  }
+</style>
