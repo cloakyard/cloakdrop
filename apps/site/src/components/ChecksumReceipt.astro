@@ -2,61 +2,55 @@
 import { pixelForms } from '../lib/pixelForms';
 
 // Print the same sample fragment twice, on the downloaded ISO and on its receipt.
-const fragment = '7a46…b219';
+import { createHash } from 'node:crypto';
+const digest = createHash('sha256').update('CloakDrop transfer example\n').digest('hex');
+const fragment = digest.slice(0, 4) + '…' + digest.slice(-4);
 const iso = pixelForms.find((form) => form.name === 'ISO')!;
 const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
   cell === '#' ? `M${x * 3} ${y * 3}h2.3v2.3h-2.3z` : '',
 )).join('');
 ---
-<svg class="checksum-proof" viewBox="0 0 336 178" role="img" aria-labelledby="checksum-title checksum-description" focusable="false">
-  <title id="checksum-title">An ISO file and its matching checksum receipt</title>
-  <desc id="checksum-description">The file shows three received blocks. Both show the same sample SHA-256 fragment, {fragment}. A check on the receipt confirms the match.</desc>
-  <g class="checksum-file">
-    <image class="glass-face" href="/glass/file.webp" x="9" y="0" width="147" height="177" />
-    <text class="file-label" x="38" y="34">ISO</text>
-    <path class="disc-pixels" d={disc} transform="translate(38 40) scale(.47)" />
-    <g class="received-blocks" transform="translate(80 50)" fill="var(--paper-ink)">
-      {[0, 12, 24].map((x) => <g transform={`translate(${x} 0)`}>
-        <path d="m0 3 5-3 6 2-5 3Z" opacity=".62" />
-        <path d="m0 4 6 2 5-3v5l-5 3-6-2Z" />
-      </g>)}
+<figure class="checksum-example">
+  <svg class="checksum-proof" viewBox="0 0 360 220" role="img" aria-labelledby="checksum-title checksum-description" focusable="false">
+    <title id="checksum-title">An ISO file with its matching checksum receipt</title>
+    <desc id="checksum-description">The two paper slips show the same illustrative SHA-256 fragment, {fragment}.</desc>
+    <g filter="url(#drop-contact)">
+      <g transform="translate(29 21) rotate(-7 70 86) scale(1.25)">
+        <use href="#drop-ticket-stock"/>
+        <text x="10" y="23" class="slip-title">Atlas</text><text x="76" y="23" text-anchor="end" class="format">ISO</text>
+        <path d={disc} transform="translate(24 37) scale(.78)" fill="#387075"/>
+        <path d="M8 105h90" stroke="#c5ccc0"/>
+        <text x="53" y="120" text-anchor="middle" class="digest">{fragment}</text>
+      </g>
+      <g class="checksum-receipt"><g transform="translate(165 40) rotate(4 73 73)">
+        <path d="M4 0h143q4 0 4 4v152l-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-7-3V4q0-4 4-4Z" fill="url(#drop-paper)" stroke="#bdc4b9"/>
+        <text x="15" y="34" class="receipt-title">Receipt</text>
+        <path d="M15 47h120m-120 56h120" stroke="#c7cabe"/>
+        <text x="15" y="69" class="format">SHA-256</text>
+        <text x="15" y="91" class="digest">{fragment}</text>
+        <text x="15" y="128" class="slip-title">Verified</text>
+        <g transform="translate(119 123)"><circle r="14" fill="url(#drop-water)" stroke="url(#drop-edge)" stroke-width="1.7"/><path class="receipt-check" d="m-6 0 4 4 8-9" stroke="#255e61" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g></g>
     </g>
-    <text class="fingerprint" x="82" y="141" text-anchor="middle">{fragment}</text>
-  </g>
-  <path class="alignment" d="M157 136h14" />
-  <g class="checksum-receipt">
-    <image class="glass-face" href="/glass/receipt.webp" x="168" y="1" width="148" height="176" preserveAspectRatio="none" />
-    <text class="receipt-heading" x="186" y="64">Receipt</text>
-    <g class="verified" transform="translate(282 58)">
-      <circle r="10" /><path class="receipt-check" d="m-4.8 0 3.2 3.4 6.4-7.1" />
-    </g>
-    <path class="receipt-rule" d="M186 79h105" />
-    <text class="algorithm" x="186" y="104">SHA-256</text>
-    <text class="fingerprint" x="186" y="141">{fragment}</text>
-  </g>
-</svg>
+  </svg>
+  <figcaption><details class="digest-disclosure">
+    <summary>Compare sample checksums</summary>
+    <dl>{['Published SHA-256', 'Downloaded file'].map(label => <div><dt>{label}</dt><dd><code>{digest}</code></dd></div>)}</dl>
+  </details></figcaption>
+</figure>
 <style>
-  .checksum-proof {
-    display: block;
-    width: 100%;
-    max-width: 29rem;
-    height: auto;
-    margin-inline: auto;
-    overflow: visible;
-    font-family: var(--air-font);
-    fill: var(--paper-ink);
-    --paper-ink: color-mix(in srgb, var(--air-paper-ink) 94%, var(--air-light-cloakdrop));
-    --paper-line: color-mix(in srgb, var(--air-light-cloakdrop) 23%, var(--air-line));
-  }
-  .glass-face { filter: url(#drop-glass); }
-  .disc-pixels { fill: var(--paper-ink); }
-  .file-label, .algorithm { font-size: 13px; font-weight: 600; fill: var(--paper-ink); }
-  .receipt-rule { stroke: var(--paper-line); }
-  .alignment { fill: none; stroke: var(--paper-ink); stroke-dasharray: 2 4; }
-  .receipt-heading { font-size: 16px; font-weight: 550; }
-  .fingerprint { font-family: ui-monospace, monospace; font-size: 15px; fill: var(--paper-ink); }
-  .verified circle { fill: color-mix(in srgb, var(--air-paper-ink) 62%, var(--air-light-cloakdrop)); }
-  .verified path { fill: none; stroke: white; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .checksum-example { width: min(100%, 27rem); margin: 0 auto; }
+  .checksum-proof { display: block; width: 100%; height: auto; forced-color-adjust: none; }
+  .checksum-proof text { fill: #24494c; }
+  .slip-title { font: 12px Georgia, serif; }
+  .receipt-title { font: 25px Georgia, serif; }
+  .digest { font: 600 12px ui-monospace, monospace; }
+  .format { font: 600 9px ui-monospace, monospace; letter-spacing: .09em; }
+  .digest-disclosure { margin: 0 auto; max-width: 21rem; color: var(--air-ink-secondary); font-size: var(--air-text-label); }
+  .digest-disclosure summary { width: fit-content; min-height: 44px; padding-block: 12px; cursor: pointer; color: var(--air-ink); }
+  .digest-disclosure dl { border-inline-start: 2px solid var(--air-line); padding-inline-start: var(--air-space-12); }
+  .digest-disclosure dl div + div { margin-top: var(--air-space-12); }
+  .digest-disclosure dd { margin: 3px 0 0; overflow-wrap: anywhere; }
   @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .checksum-proof[data-align] { view-timeline: --checksum-arrival block; }
     :global(#verification:not(:target)) .checksum-proof[data-align] .checksum-receipt {
@@ -72,11 +66,5 @@ const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
     }
     @keyframes align-receipt { from { transform: translate(14px,-12px) rotate(2deg); } to { transform: none; } }
     @keyframes sign-receipt { from { opacity: 0; } to { opacity: 1; } }
-  }
-  @media (forced-colors: active) {
-    .checksum-proof { forced-color-adjust: none; --paper-ink: CanvasText; --paper-line: CanvasText; fill: CanvasText; }
-    .glass-face { opacity: .25; filter: grayscale(1); }
-    .disc-pixels { fill: CanvasText; }
-    .verified path { stroke: Canvas; }
   }
 </style>

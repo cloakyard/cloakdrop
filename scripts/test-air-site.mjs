@@ -174,11 +174,12 @@ async function setup(width, height, theme, root = 16) {
   await page.evaluate(() => scrollTo(0, 0));
 }
 async function contrast() {
-  // The file type is printed on a translucent image. Sample its actual backing
-  // with the lettering hidden, including glass texture and the page behind it.
+  // Sample the settled ticket. A moving ticket can put different pixels under
+  // the measured rectangle between reading its bounds and capturing the page.
   const type = await page.$(".drop-pixel-type");
   let glass = null;
   if (type) {
+    await page.waitForFunction(() => !['playing','pending'].includes(document.querySelector('.air-artwork')?.dataset.artState));
     const clip = await type.evaluate((label) => {
       const range = document.createRange();
       range.selectNodeContents(label);

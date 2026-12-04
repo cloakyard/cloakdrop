@@ -164,55 +164,10 @@ summary:focus-visible {
   margin-top: var(--air-space-4);
 }
 .drop-pixel-stage {
-  text-align: center;
-  position: relative;
-  width: 100%;
-  height: 320px;
-  margin-top: var(--air-space-8);
-  color: var(--air-light-cloakdrop);
-  pointer-events: none;
-  overflow: clip;
+  display: block; inline-size: min(100%, 30rem); height: 320px; margin: 0 auto;
+  overflow: visible; pointer-events: none; forced-color-adjust: none;
 }
-.drop-pixel-plane {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.drop-file-body { position: absolute; inset: 0; transform: translate(-22px,-36px) rotate(-8deg) scale(.80); }
-.drop-tray { position: absolute; width: 206px; height: auto; left: 76px; top: 175px; }
-.drop-glass-file {
-  position: absolute;
-  inset: 10px auto auto 44px;
-  width: 232px;
-  height: auto;
-  filter: url(#drop-glass) drop-shadow(1px 3px 2px color-mix(in srgb, var(--air-paper-ink) 17%, transparent));
-}
-.drop-pixels {
-  position: absolute;
-  inset: 0;
-  color: color-mix(in srgb, var(--air-paper-ink) 81%, var(--air-light-cloakdrop));
-  transform-origin: top left;
-  transform: translate(61px, 8px) scale(.51);
-}
-.drop-pixel {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-}
-.drop-pixel-type {
-  position: absolute;
-  top: 182px;
-  left: 70px;
-  right: 70px;
-  color: var(--air-paper-ink);
-  font: 650 20px/1.3 var(--air-font-mono);
-  letter-spacing: 0.08em;
-}
+.drop-pixel-type { font: 600 11px ui-monospace, monospace; letter-spacing: .13em; }
 .product-preview {
   max-width: 1024px;
   margin: var(--air-space-32) auto;
@@ -443,10 +398,6 @@ h3 {
   .drop-pixel-stage {
     height: 200px;
   }
-  .drop-pixel-plane {
-    top: -57px;
-    transform: translateX(-50%) scale(0.62);
-  }
   .product-preview picture {
     padding: var(--air-space-8);
   }
@@ -466,10 +417,6 @@ h3 {
   .drop-pixel-stage {
     height: 160px;
   }
-  .drop-pixel-plane {
-    top: -79px;
-    transform: translateX(-50%) scale(0.49);
-  }
   .hero {
     padding-top: var(--air-space-16);
   }
@@ -480,16 +427,4 @@ h3 {
   .hero-actions {
     margin-top: var(--air-space-16);
   }
-}
-
-@media (forced-colors: active) {
-  .drop-pixel-stage {
-    color: CanvasText;
-  }
-}
-
-@media (forced-colors: active) {
-  .drop-glass-file { filter: grayscale(1); }
-  .drop-pixels, .drop-pixel-type { color: CanvasText; }
-  .drop-pixel { forced-color-adjust: none; }
 }

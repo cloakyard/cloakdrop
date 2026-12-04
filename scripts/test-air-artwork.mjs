@@ -157,6 +157,15 @@ try {
       assert.equal(await p.$$eval(".drop-artwork button", buttons=>buttons.length===1 && buttons[0].className==="air-artwork-replay"),true);
       evidence.lifecycle.push(mode);
     }
+    if (mode === 'no-js') {
+      await p.click('.digest-disclosure summary');
+      const hashes = await p.$$eval('.digest-disclosure[open] code', nodes => nodes.map(node => node.textContent));
+      assert.equal(hashes.length, 2);
+      assert.match(hashes[0], /^[a-f0-9]{64}$/);
+      assert.equal(hashes[1], hashes[0]);
+      const short = hashes[0].slice(0, 4) + '…' + hashes[0].slice(-4);
+      assert.deepEqual(await p.$$eval('.checksum-proof .digest', nodes => nodes.map(node => node.textContent)), [short, short]);
+    }
     await context.close();
   }
   assert.deepEqual(evidence.errors,[]);

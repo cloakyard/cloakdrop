@@ -66,7 +66,8 @@
         "320×568, 390×844, 844×390, 768×1024, 1024×768, 1280×720 and 1440×900; light and dark"
       ],
       "evidence": [
-        "docs/air/landing-glass-2026-12-03.md"
+        "docs/air/landing-glass-2026-12-03.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Public website artifact validated in the glass landing review."
     },
@@ -148,7 +149,8 @@
         "320×568, 390×844, 844×390, 768×1024, 1024×768, 1280×720 and 1440×900; light and dark"
       ],
       "evidence": [
-        "docs/air/landing-glass-2026-12-03.md"
+        "docs/air/landing-glass-2026-12-03.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Public website artifact validated in the glass landing review."
     },
@@ -290,7 +292,8 @@
         "evidence/product-artwork-2026-10-25/",
         "docs/air/safari-startup-2026-10-29.md",
         "docs/air/artwork-replay-2026-10-29.md",
-        "docs/air/landing-glass-2026-12-03.md"
+        "docs/air/landing-glass-2026-12-03.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": " Approved product artwork implemented and validated 2026-10-25; see latest validation record for scope and remaining physical/assistive acceptance. Air 1.3.0 replay passes Chrome/WebKit software checks; physical/assistive acceptance remains separate. Air 1.3.1 waits for CSS before token reads; two-second delayed styles pass in Chrome/WebKit."
     },
@@ -682,7 +685,8 @@
         "docs/air/evidence/family-comparison-2026-10-25/",
         "evidence/storyline-family-2026-10-26/chrome.json.gz",
         "evidence/public-shell-2026-10-26/checks.json.gz",
-        "docs/air/landing-glass-2026-12-03.md"
+        "docs/air/landing-glass-2026-12-03.md",
+        "docs/air/landing-artwork-2026-12-04.md"
       ],
       "notes": "Local website horizon follow-up passes software checks; physical/assistive and GPU hardware acceptance remain open. Native UI and screenshot bytes unchanged. 2026-10-19: app logo colour in both GPU and static artwork; 12 theme/viewport cases and both GPU themes pass. Physical GPU/battery acceptance remains open. Approved product artwork implemented and validated 2026-10-25; see latest validation record for scope and remaining physical/assistive acceptance. 2026-10-25: Public family comparison: canonical heading tracking/focus offset/radius and neutral underlined credits/hover corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass; 432 site layouts/34 journeys and 68 artwork layouts pass. Existing physical/assistive gates remain open. 2026-10-26: Air 1.2.0 public-shell/Storyline software audit passes; see current validation. Physical/assistive gates stay separate. Public header/footer content, spacing, rendering and navigation verified in Air 1.2.2; this evidence does not close unrelated product/device gates."
     }
