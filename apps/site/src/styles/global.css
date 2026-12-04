@@ -288,7 +288,6 @@ h3 {
   line-height: 1.15;
 }
 /* The source Markdown owns its title/date; the page header presents them once. */
-.air-policy-source > h1, .air-policy-source > h1 + p { display: none; }
 .not-found {
   padding-block: var(--air-space-96);
   min-height: 60svh;
