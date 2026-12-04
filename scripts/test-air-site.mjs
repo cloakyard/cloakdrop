@@ -179,7 +179,10 @@ async function contrast() {
   const type = await page.$(".drop-pixel-type");
   let glass = null;
   if (type) {
-    await page.waitForFunction(() => !['playing','pending'].includes(document.querySelector('.air-artwork')?.dataset.artState));
+    await type.evaluate((label) => label.closest(".air-artwork").scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForFunction((label) =>
+      ["complete", "reduced", "forced", "constrained", "save-data", "unsupported"].includes(label.closest(".air-artwork").dataset.artState),
+      {}, type);
     const clip = await type.evaluate((label) => {
       const range = document.createRange();
       range.selectNodeContents(label);

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-04",
+  "product": "CloakDrop",
+  "route": "/404.html",
+  "observations": 40,
+  "browsers": [
+    "Chromium",
+    "WebKit"
+  ],
+  "appearances": [
+    "light",
+    "dark"
+  ],
+  "rootTextPx": [
+    16,
+    32
+  ],
+  "desktopBefore": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "footerBottom": 721,
+    "headingTop": 205,
+    "headingFont": "43.2px"
+  },
+  "desktopAfter": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "footerBottom": 900,
+    "headingTop": 174,
+    "headingFont": "64px"
+  },
+  "measurements": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "observations": 8,
+      "largestFooterToDocumentEndGapPx": 0.08,
+      "footerOverlappingMain": false,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "observations": 8,
+      "largestFooterToDocumentEndGapPx": 0,
+      "footerOverlappingMain": false,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "observations": 8,
+      "largestFooterToDocumentEndGapPx": 0.14,
+      "footerOverlappingMain": false,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "observations": 8,
+      "largestFooterToDocumentEndGapPx": 0.05,
+      "footerOverlappingMain": false,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "observations": 8,
+      "largestFooterToDocumentEndGapPx": 0.47,
+      "footerOverlappingMain": false,
+      "horizontalOverflow": false
+    }
+  ],
+  "navigation": "All five footer destinations and the author credit render without JavaScript. Both engines followed the return link from shallow and nested missing URLs on a local Workers host."
+}

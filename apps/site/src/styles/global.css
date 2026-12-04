@@ -281,25 +281,12 @@ h3 {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.not-found h1 {
-  margin: var(--air-space-16) 0 var(--air-space-24);
-  font-size: var(--air-text-section);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+.site-shell:has(> .not-found) {
+  display: flex;
+  flex-direction: column;
 }
-/* The source Markdown owns its title/date; the page header presents them once. */
 .not-found {
-  padding-block: var(--air-space-96);
-  min-height: 60svh;
-}
-.not-found > div {
-  max-width: 36rem;
-}
-.not-found p {
-  color: var(--air-ink-secondary);
-}
-.not-found .air-button {
-  margin-top: var(--air-space-24);
+  flex: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .desktop-nav a:hover,
@@ -402,9 +389,6 @@ h3 {
   }
   .section {
     padding-block: var(--air-space-48);
-  }
-  .not-found {
-    padding-block: var(--air-space-64);
   }
 }
 @container (max-width: 22rem) {
