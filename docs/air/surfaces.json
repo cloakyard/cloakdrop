@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.12",
+  "contractVersion": "1.8.13",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -91,6 +91,7 @@
         "23 sizes including all contract classes and breakpoint neighbours; light/dark × 16/32px root font; compact menu open/closed"
       ],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "docs/air/landing-reveals-2026-11-24.md",
         "docs/air/website-audit.md",
         "docs/air/evidence/website-baseline-2026-10-11.json",
@@ -289,6 +290,7 @@
         "320×568, 390×844, 844×390, 768×1024, 1024×768, 1280×720 and 1440×900; light and dark"
       ],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04.json",
         "evidence/product-artwork-2026-10-25/",
         "docs/air/safari-startup-2026-10-29.md",
         "docs/air/artwork-replay-2026-10-29.md",

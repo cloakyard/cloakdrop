@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
       </a>
       <p class="detail release-note">{downloads.status}</p>
     </div>
-    <div class="install" aria-labelledby="install-title" data-air-reveal=""><span class="air-reveal-veil" aria-hidden="true"></span>
+    <div class="install" role="group" aria-labelledby="install-title" data-air-reveal=""><span class="air-reveal-veil" aria-hidden="true"></span>
       <h3 id="install-title">On your Mac in a few steps.</h3>
       <ol>
         <li>Download the <strong>.dmg</strong> asset from <a href={downloads.href}>GitHub Releases</a>.</li>
