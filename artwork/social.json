@@ -2,9 +2,9 @@
   "name": "CloakDrop",
   "url": "https://drop.cloakyard.com/",
   "dist": "apps/site/dist",
-  "logo": "assets/logo/cloakdrop-mark-light.svg",
+  "logo": "apps/site/public/composer/cloakdrop-light.webp",
   "output": "assets/social/og.png",
-  "artwork": ".drop-pixel-stage",
+  "artwork": ".air-composer > picture",
   "headline": [
     "Your downloads.",
     "Under control."
@@ -13,7 +13,7 @@
     "A native download manager for Mac.",
     "Parallel transfers. Saved progress."
   ],
-  "artAlt": "A paper transfer ticket settles into a translucent teal catch tray with a stamped check.",
-  "imageAlt": "CloakDrop \u2014 Your downloads. Under control. A paper transfer ticket settles into a translucent teal catch tray with a stamped check.",
-  "imagePath": "/og.png?v=d2cbbe2b795c"
+  "artAlt": "PKG, ZIP and ISO files rest in a teal glass tray with a completion check.",
+  "imageAlt": "CloakDrop — Your downloads. Under control. PKG, ZIP and ISO files rest in a teal glass tray with a completion check.",
+  "imagePath": "/og.png?v=bf0782dd017a"
 }
