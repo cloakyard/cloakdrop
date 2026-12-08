@@ -1,3 +1,5 @@
+import { closeNavigationMenu } from "../../../../docs/air/motion.mjs";
+
 /** Native links/disclosures remain usable without this small focus enhancement. */
 const disclosures = document.querySelectorAll<HTMLDetailsElement>("details");
 for (const details of disclosures) {
@@ -40,10 +42,7 @@ document.addEventListener("click", (event) => {
   )
     return;
   const menu = link.closest<HTMLDetailsElement>("[data-navigation]");
-  if (menu) {
-    menu.open = false;
-    menu.querySelector("summary")?.focus({ preventScroll: true });
-  }
+  if (menu) closeNavigationMenu(menu, link);
   if (
     link.origin === location.origin &&
     link.pathname === location.pathname &&
