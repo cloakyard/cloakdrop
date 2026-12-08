@@ -43,7 +43,7 @@ if [[ -e "/Volumes/$VOLNAME" ]]; then
   exit 1
 fi
 
-ICON="$HERE/cloakyard-mark.svg"
+ICON="$HERE/cloakyard-light.webp"
 ICNS="$APP/Contents/Resources/AppIcon.icns"
 
 if [[ ! -f "$ICON" ]]; then

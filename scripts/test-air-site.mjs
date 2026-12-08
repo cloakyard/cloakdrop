@@ -160,13 +160,21 @@ async function setup(width, height, theme, root = 16) {
   await page.evaluate(() => new Promise(requestAnimationFrame));
   // Touch emulation can reload the page; network idle alone does not load
   // below-fold images. Exercise lazy loading after each viewport change.
-  for (const image of await page.$$("img")) {
+  // The decoded animation sheet is removed at settlement. Check it in place
+  // so scrolling to the product screenshot cannot detach a pending handle.
+  await page.$$eval(".air-composer-frames img", (sheets) =>
+    Promise.all(sheets.map((image) => image.decode())),
+  );
+  for (const image of await page.$$("img:not(.air-composer-frames img)")) {
     await image.scrollIntoView();
     // A completed light rendition can remain current while a new dark source loads.
     await page.waitForFunction((node) => {
       if (!node.complete || !node.naturalWidth) return false;
-      if (!node.closest(".product-preview picture")) return true;
       const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (node.getAttribute("src")?.startsWith("/composer/")) {
+        return node.currentSrc === (dark ? node.src.replace("-light.webp", "-dark.webp") : node.src);
+      }
+      if (!node.closest(".product-preview picture")) return true;
       return new URL(node.currentSrc).pathname === (dark ? "/hero-dark.webp" : "/hero.webp");
     }, {}, image);
     await image.evaluate((node) => node.decode());

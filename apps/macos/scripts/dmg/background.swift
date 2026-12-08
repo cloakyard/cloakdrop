@@ -22,7 +22,7 @@ struct Installer: Decodable {
 }
 let config = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("installer.json")
 let installer = try JSONDecoder().decode(Installer.self, from: Data(contentsOf: config))
-let logo = config.deletingLastPathComponent().appendingPathComponent("cloakyard-mark.svg")
+let logo = config.deletingLastPathComponent().appendingPathComponent("cloakyard-light.webp")
 guard let mark = NSImage(contentsOf: logo) else { fatalError("Missing Cloakyard logo: \(logo.path)") }
 
 func hex(_ string: String, _ alpha: CGFloat = 1) -> NSColor {
@@ -64,7 +64,8 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     NSRect(x: 0, y: 0, width: W, height: H).fill()
 
     // Draw the fixed light family mark alongside the single-colour wordmark.
-    mark.draw(in: NSRect(x: 40, y: 28, width: 36, height: 36))
+    mark.draw(in: NSRect(x: 40, y: 28, width: 36, height: 36),
+              from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
     text("Cloakyard", size: 18, weight: .medium, color: ink, x: 86, y: 46, tracking: -0.5)
     text("Apple silicon · macOS \(installer.minimumOS)+", size: 12, color: secondary,
          x: 548, y: 46)
