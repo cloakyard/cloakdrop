@@ -1,12 +1,11 @@
 ---
-import { pixelForms } from '../lib/pixelForms';
+import { discRows } from '../lib/pixelForms';
 
 // Print the same sample fragment twice, on the downloaded ISO and on its receipt.
 import { createHash } from 'node:crypto';
 const digest = createHash('sha256').update('CloakDrop transfer example\n').digest('hex');
 const fragment = digest.slice(0, 4) + '…' + digest.slice(-4);
-const iso = pixelForms.find((form) => form.name === 'ISO')!;
-const disc = iso.rows.flatMap((row, y) => [...row].map((cell, x) =>
+const disc = discRows.flatMap((row, y) => [...row].map((cell, x) =>
   cell === '#' ? `M${x * 3} ${y * 3}h2.3v2.3h-2.3z` : '',
 )).join('');
 ---

@@ -53,6 +53,15 @@ const sizes = [
 ];
 const routes = ["/", "/privacy/", "/missing-air-review"];
 let page;
+async function clickDestination(selector) {
+  // The link has its final bounds before the disclosure has revealed it.
+  await page.waitForFunction((selector) => {
+    const link = document.querySelector(selector);
+    const { x, y, width, height } = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  }, { timeout: 3000 }, selector);
+  await page.click(selector);
+}
 async function screenshot(name, fullPage = true) {
   await page.screenshot({ path: `${out}/${name}.png`, fullPage });
   evidence.screenshots.push(`${name}.png`);
@@ -182,29 +191,7 @@ async function setup(width, height, theme, root = 16) {
   await page.evaluate(() => scrollTo(0, 0));
 }
 async function contrast() {
-  // Sample the settled ticket. A moving ticket can put different pixels under
-  // the measured rectangle between reading its bounds and capturing the page.
-  const type = await page.$(".drop-pixel-type");
-  let glass = null;
-  if (type) {
-    await type.evaluate((label) => label.closest(".air-artwork").scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.waitForFunction((label) =>
-      ["complete", "reduced", "forced", "constrained", "save-data", "unsupported"].includes(label.closest(".air-artwork").dataset.artState),
-      {}, type);
-    const clip = await type.evaluate((label) => {
-      const range = document.createRange();
-      range.selectNodeContents(label);
-      const { left, top, width, height } = range.getBoundingClientRect();
-      label.style.visibility = "hidden";
-      return { x: left + scrollX, y: top + scrollY, width, height };
-    });
-    try {
-      glass = await page.screenshot({ clip, encoding: "base64" });
-    } finally {
-      await type.evaluate((label) => label.style.removeProperty("visibility"));
-    }
-  }
-  return page.evaluate(async (glass) => {
+  return page.evaluate(() => {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", { willReadFrequently: true });
     const rgb = (colour) => {
@@ -222,21 +209,6 @@ async function contrast() {
           return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
         })
         .reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
-    let glassLuminance = null;
-    if (glass) {
-      const image = new Image();
-      image.src = "data:image/png;base64," + glass;
-      await image.decode();
-      canvas.width = image.width;
-      canvas.height = image.height;
-      context.drawImage(image, 0, 0);
-      const {data} = context.getImageData(0, 0, image.width, image.height);
-      const samples = [];
-      for (let pixel = 0; pixel < data.length; pixel += 4) samples.push(lum([...data.slice(pixel, pixel + 3)]));
-      samples.sort((a, b) => a - b);
-      // Keep the dark tenth percentile when checking dark ink on the material.
-      glassLuminance = samples[Math.floor(samples.length * .1)];
-    }
     let tested = 0;
     const failures = [];
     for (const node of document.querySelectorAll("body *")) {
@@ -260,7 +232,7 @@ async function contrast() {
       }
       const fg = rgb(style.color);
       if (!bg || !fg) continue;
-      const backing = node.matches(".drop-pixel-type") && glassLuminance !== null ? glassLuminance : lum(bg);
+      const backing = lum(bg);
       const ratio = (Math.max(backing, lum(fg)) + 0.05) / (Math.min(backing, lum(fg)) + 0.05);
       const threshold = parseFloat(style.fontSize) >= 24 ? 3 : 4.5;
       tested++;
@@ -268,7 +240,7 @@ async function contrast() {
         failures.push({ text: node.textContent.slice(0, 70), ratio, threshold });
     }
     return { tested, failures };
-  }, glass);
+  });
 }
 try {
   page = await browser.newPage();
@@ -321,7 +293,7 @@ try {
         await setup(width, height, theme);
         const nav = width < 640 ? ".mobile-nav" : ".desktop-nav";
         if (width < 640) await page.click(".mobile-nav summary");
-        await page.click(`${nav} a[href$="#${hash}"]`);
+        await clickDestination(`${nav} a[href$="#${hash}"]`);
         await page.waitForFunction(
           (hash) => location.hash === `#${hash}` && document.activeElement?.id === hash,
           {},
@@ -508,7 +480,7 @@ try {
     await page.click(".mobile-nav summary");
     await layout({ route, width: 390, root: 16, state: "no-js open" });
     if (route === "/") {
-      await page.click('.mobile-nav a[href="#download"]');
+      await clickDestination('.mobile-nav a[href="#download"]');
       assert.ok(page.url().endsWith("#download"));
       await screenshot("no-js-download-390", false);
     }

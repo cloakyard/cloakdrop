@@ -12,7 +12,7 @@ The static Astro website for [CloakDrop](https://drop.cloakyard.com/), hosted as
 
 A finite product illustration, clear download/installation guidance, real native-app screenshots and the shared Air header/footer. Navigation and policy reading remain useful without JavaScript. The small local script adds Escape, anchor focus and active-section behavior.
 
-Teal square pixels form FILE, PKG, ISO and ZIP once, then rest. The shared lifecycle pauses offscreen/hidden and respects reduced motion, forced colours, Save-Data and constrained devices. After completion, the artwork itself accepts a deliberate replay; there are no separate playback controls.
+PKG, ZIP and ISO files settle into a glass download tray. The shared lifecycle pauses offscreen/hidden and respects reduced motion, forced colours, Save-Data and constrained devices. After completion, the artwork itself accepts a deliberate replay; there are no separate playback controls.
 
 ## Privacy
 
@@ -38,7 +38,7 @@ npm run dev
 | `npm run build` | Sync source assets and build static `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm audit` | Check the dependency graph |
-| `npx --yes knip@6.50.0` | Audit the web module/dependency graph |
+| `npx --yes knip@6.55.0` | Audit the web module/dependency graph |
 
 TypeScript 6 is retained for the supported Astro checker. Astro 7 may leave a server running after the command returns; stop owned servers with `npx astro dev stop` or `npx astro preview stop`.
 
@@ -57,10 +57,9 @@ This test requires Chrome and an available `puppeteer-core` installation. Set
 are not locally resolvable. It adds no production dependency. `AIR_EVIDENCE_DIR`
 selects the parent for a private temporary evidence directory; the printed path includes the full size/theme/root-font
 matrix, open/closed menus, contrast, anchors, policy, 404, no-JS and metadata checks.
-The artwork suite checks all four silhouettes, fixed download actions, finite completion,
+The artwork suite checks all 49 Composer frames and replay, fixed download actions, finite completion,
 offscreen/Back restoration, live reduced-motion changes and static fallbacks. It
-also validates desktop/laptop/mobile, both themes and enlarged text. The pixel
-script is absent from privacy/404 routes; its source attribution ships at
+also validates desktop/laptop/mobile, both themes and enlarged text. The ISO mask in the receipt uses a Lucide disc. Its attribution ships at
 `/pixel-art.LICENSE.txt`.
 Actual Firefox/Safari review and physical/assistive limits are recorded separately
 in [the Air validation record](../../docs/air/validation.md). Use a fresh port if an
