@@ -1,4 +1,4 @@
-/** Built pixel artwork acceptance; Puppeteer is external test tooling only. */
+/** Built Composer and checksum artwork acceptance; Puppeteer is external test tooling only. */
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -10,7 +10,7 @@ await mkdir(parent, { recursive: true });
 const output = await mkdtemp(resolve(parent, "cloakdrop-air-artwork-"));
 console.log(`Evidence: ${output}`);
 const browser = await puppeteer.launch({executablePath:process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless:true});
-const evidence = {layouts:[],forms:[],lifecycle:[],proof:[],errors:[]};
+const evidence = {layouts:[],frames:[],lifecycle:[],proof:[],errors:[]};
 
 async function checkReceipt(page, width, height) {
   await page.setViewport({ width, height });
@@ -45,22 +45,39 @@ try {
     await page.setViewport({width,height});
     for(const theme of ["light","dark"]) {
       await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"},{name:"prefers-color-scheme",value:theme}]);
+      await page.waitForFunction(theme => {
+        const image = document.querySelector(".drop-artwork picture img");
+        return image.complete && image.currentSrc.endsWith(`-opening-${theme}.webp`);
+      }, {}, theme);
       for(const font of [16,32]) {
         const state = await page.evaluate(async font => {
           document.documentElement.style.fontSize=`${font}px`;
           await new Promise(requestAnimationFrame);
           const art=document.querySelector(".drop-artwork");
           const b=art.getBoundingClientRect();
-          const clearance = art.querySelector('.drop-pixel-stage').getBoundingClientRect().bottom - art.querySelector('.drop-pixel-type').getBoundingClientRect().bottom;
-          return {clearance,overflow:document.documentElement.scrollWidth>innerWidth+1,contained:b.left>=0&&b.right<=innerWidth+1,state:art.dataset.artState,count:art.querySelectorAll(".drop-pixel").length,animations:art.getAnimations({subtree:true}).length,hidden:art.querySelector(".drop-pixel-stage").getAttribute("aria-hidden"),replayHidden:art.querySelector(".air-artwork-replay").hidden};
+          const still=art.querySelector("picture img");
+          await still.decode();
+          const image=still.getBoundingClientRect();
+          return {
+            overflow:document.documentElement.scrollWidth>innerWidth+1,
+            contained:b.left>=0 && b.right<=innerWidth+1 && image.left>=b.left-1 && image.right<=b.right+1,
+            dimensions:[still.naturalWidth,still.naturalHeight],
+            asset:new URL(still.currentSrc).pathname,
+            state:art.dataset.artState,
+            animations:art.getAnimations({subtree:true}).length,
+            alt:still.alt,
+            replayHidden:art.querySelector(".air-artwork-replay").hidden,
+            mounted:!!art.querySelector(".air-composer-frames"),
+          };
         },font);
         assert.equal(state.overflow,false,JSON.stringify({width,height,theme,font,state}));
         assert.equal(state.contained,true);
-        assert.ok(state.clearance >= 6, `Clipped file type at ${width}×${height}, font ${font}`);
+        assert.equal(state.asset,`/composer/cloakdrop-opening-${theme}.webp`);
         assert.equal(state.state,"reduced");
-        assert.equal(state.count,149);
+        assert.deepEqual(state.dimensions,[1200,900]);
+        assert.equal(state.mounted,false);
         assert.equal(state.animations,0);
-        assert.equal(state.hidden,"true");
+        assert.equal(state.alt,"");
         assert.equal(state.replayHidden,true);
         evidence.layouts.push({width,height,theme,font,...state});
         if(font===16&&[320,390,1280,1440].includes(width)) await page.screenshot({path:resolve(output,`home-${width}-${theme}.png`),fullPage:true});
@@ -92,20 +109,29 @@ try {
       await stateIs("playing");
       const geometry=()=>p.$eval(".hero-actions",e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height};});
       const before=await geometry();
-      // Observe all four forms at their assembled poses; no playback UI is needed.
-      for(const form of ["FILE","PKG","ISO","ZIP"]) {
-        await p.waitForFunction(form=>{
-          const art=document.querySelector(".drop-artwork");
-          return art.querySelector(".drop-pixel-type").textContent===form &&
-            (form === "ZIP" ? art.dataset.artState === "complete" : art.getAnimations({subtree:true}).length===1);
-        },{},form);
-        await p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).forEach(a=>a.pause()));
-        const count=await p.$$eval(".drop-pixel",nodes=>nodes.length);
-        assert.ok(count>=70);
-        await p.screenshot({path:resolve(output,`${form.toLowerCase()}-assembled.png`)});
-        evidence.forms.push({form,count});
-        await p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).forEach(a=>a.play()));
-      }
+      // Sample the real animation while the sheet is mounted. Each frame
+      // must hold a whole tile, including at the end of a row.
+      await p.waitForSelector(".air-composer-frames img");
+      const motion=await p.$eval(".drop-artwork", root=>{
+        const sheet=root.querySelector(".air-composer-frames img");
+        const animation=sheet.getAnimations()[0];
+        const frames=animation.effect.getKeyframes();
+        return {
+          dimensions:[sheet.naturalWidth,sheet.naturalHeight],
+          count:frames.length,
+          distinct:new Set(frames.map(frame=>frame.transform)).size,
+          hold:frames.every(frame=>["step-end","steps(1)","steps(1, end)"].includes(frame.easing)),
+          replay:root.querySelector("button").getAttribute("aria-disabled"),
+        };
+      });
+      assert.deepEqual(motion,{dimensions:[4096,2688],count:49,distinct:49,hold:true,replay:"true"});
+      evidence.frames.push(motion);
+      await stateIs("complete");
+      assert.equal(await p.$(".air-composer-frames"),null);
+      const replay=await p.waitForSelector('.air-artwork-replay[aria-disabled="false"]');
+      await replay.click();
+      await stateIs("playing");
+      await stateIs("complete");
       assert.deepEqual(await geometry(),before,"Animation must not move the download actions");
       assert.equal(await p.$$eval(".drop-artwork button", buttons=>buttons.length===1 && buttons[0].className==="air-artwork-replay"),true);
       assert.equal(await p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).length),0);
@@ -122,11 +148,14 @@ try {
       evidence.lifecycle.push({check:"finite arrival",elapsed});
       await p.reload({waitUntil:"domcontentloaded"});
       await stateIs("playing");
+      // The lifecycle enters playing before the frame sheet finishes decoding.
+      await p.waitForSelector(".air-composer-frames img");
       await p.evaluate(()=>dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})));
       await stateIs("hidden");
       await p.waitForFunction(()=>document.querySelector(".drop-artwork").getAnimations({subtree:true}).every(a=>!a.pending));
       const time=()=>p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).map(a=>a.currentTime));
       const hidden=await time();
+      assert.equal(hidden.length,3);
       await new Promise(r=>setTimeout(r,180));
       assert.deepEqual(await time(),hidden);
       await p.evaluate(()=>dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})));
@@ -147,13 +176,18 @@ try {
       await p.waitForSelector(".drop-artwork");
       assert.equal(await p.$$eval(".drop-artwork button", buttons=>buttons.length===1 && buttons[0].className==="air-artwork-replay"),true);
       for (const [width,height] of [[390,844],[1280,720]]) await checkReceipt(p,width,height);
-      evidence.lifecycle.push("all silhouettes; fixed actions; no separate controls; finite rest; hidden time frozen; offscreen; live reduced-motion settle; privacy/back");
+      evidence.lifecycle.push("49 Composer frames and replay; fixed actions; no separate controls; finite rest; hidden time frozen; offscreen; live reduced-motion settle; privacy/back");
     } else {
       assert.ok(await p.$eval('.checksum-proof', proof => !proof.hasAttribute('data-align') && getComputedStyle(proof.querySelector('.receipt-check')).opacity === '1'));
       assert.equal(await p.$eval(".air-artwork-replay", b=>b.hidden),true);
       if(mode!=="no-js") await p.waitForFunction(mode=>document.querySelector(".drop-artwork").dataset.artState===mode,{},mode);
       assert.equal(await p.$eval(".drop-artwork",e=>e.getAnimations({subtree:true}).length),0);
-      assert.equal(await p.$$eval(".drop-pixel",nodes=>nodes.length),149);
+      assert.equal(await p.$(".air-composer-frames"),null);
+      const fallback=await p.$eval(".drop-artwork picture img", async img=>{
+        await img.decode();
+        return [img.naturalWidth,img.naturalHeight,img.alt];
+      });
+      assert.deepEqual(fallback,[1200,900,""]);
       assert.equal(await p.$$eval(".drop-artwork button", buttons=>buttons.length===1 && buttons[0].className==="air-artwork-replay"),true);
       evidence.lifecycle.push(mode);
     }
@@ -170,5 +204,5 @@ try {
   }
   assert.deepEqual(evidence.errors,[]);
   await writeFile(resolve(output,"results.json"),JSON.stringify(evidence,null,2));
-  console.log(`PASS: ${evidence.layouts.length} layouts, ${evidence.forms.length} forms, finite lifecycle, no separate playback controls and static fallbacks.`);
+  console.log(`PASS: ${evidence.layouts.length} layouts, ${evidence.frames[0].count} frames, finite lifecycle, no separate playback controls and static fallbacks.`);
 } finally {await browser.close();}

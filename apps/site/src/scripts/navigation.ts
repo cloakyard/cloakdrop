@@ -1,4 +1,4 @@
-import { closeNavigationMenu } from "../../../../docs/air/motion.mjs";
+import { closeNavigationMenu, prepareSectionScroll } from "../../../../docs/air/motion.mjs";
 
 /** Native links/disclosures remain usable without this small focus enhancement. */
 const disclosures = document.querySelectorAll<HTMLDetailsElement>("details");
@@ -51,6 +51,7 @@ document.addEventListener("click", (event) => {
   ) {
     const target = hashTarget(link.hash);
     if (target) {
+      if (location.pathname === "/") prepareSectionScroll(event);
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, "", link.hash);
       target.scrollIntoView();
