@@ -35,7 +35,7 @@ const jsonLd = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -80,8 +80,10 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>
   <body>
-    <a class="skip-link air-button air-button--primary" href="#main">Skip to content</a>
-    <div class="site-shell"><slot /></div>
+    <div class="site-shell air-safe-frame">
+      <a class="air-page-skip air-button air-button--primary" href="#main">Skip to content</a>
+      <slot />
+    </div>
     <script>
       import '../scripts/navigation.ts';
     </script>

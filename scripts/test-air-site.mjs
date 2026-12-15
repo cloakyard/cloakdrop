@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { tmpdir } from "node:os";
 import { downloads } from "../apps/site/src/data/site.ts";
 const { default: puppeteer } = await import(process.env.PUPPETEER_MODULE || "puppeteer-core");
@@ -54,13 +55,18 @@ const sizes = [
 const routes = ["/", "/privacy/", "/missing-air-review"];
 let page;
 async function clickDestination(selector) {
-  // The link has its final bounds before the disclosure has revealed it.
-  await page.waitForFunction((selector) => {
-    const link = document.querySelector(selector);
-    const { x, y, width, height } = link.getBoundingClientRect();
-    return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
-  }, { timeout: 3000 }, selector);
-  await page.click(selector);
+  // The link has final bounds before the disclosure reveals it. Poll from
+  // the runner because page animation callbacks stop with scripts disabled.
+  const deadline = Date.now() + 3000;
+  while (Date.now() < deadline) {
+    const ready = await page.$eval(selector, (link) => {
+      const { x, y, width, height } = link.getBoundingClientRect();
+      return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    });
+    if (ready) return page.click(selector);
+    await delay(32);
+  }
+  assert.fail(`Link did not become clickable: ${selector}`);
 }
 async function screenshot(name, fullPage = true) {
   await page.screenshot({ path: `${out}/${name}.png`, fullPage });
@@ -81,7 +87,7 @@ async function layout(state) {
         !parent ||
         ["SCRIPT", "STYLE"].includes(parent.tagName) ||
         !visible(parent) ||
-        parent.closest(".skip-link")
+        parent.closest(".air-page-skip")
       )
         continue;
       const range = document.createRange();
@@ -330,7 +336,7 @@ try {
   await page.goto(base, { waitUntil: "networkidle0" });
   await page.keyboard.press("Tab");
   assert.equal(
-    await page.evaluate(() => document.activeElement.classList.contains("skip-link")),
+    await page.evaluate(() => document.activeElement.classList.contains("air-page-skip")),
     true,
   );
   const skipContrast = await contrast();
@@ -379,20 +385,33 @@ try {
   assert.equal(await page.$eval('meta[name="robots"]', (n) => n.content), "noindex");
   await page.click("main .air-button");
   await page.waitForFunction(() => location.pathname === "/");
+  // Focus moves before the smooth scroll starts. Wait for the destination
+  // to arrive before scrolling back to the header or traversing history.
+  async function waitForDestination(id) {
+    await page.waitForFunction((id) => {
+      const target = document.getElementById(id);
+      if (location.hash !== "#" + id || document.activeElement !== target) return false;
+      const offset = parseFloat(getComputedStyle(target).scrollMarginTop);
+      return Math.abs(target.getBoundingClientRect().top - offset) <= 2 ||
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    }, {}, id);
+  }
+  async function returnToDownloadLink() {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await clickDestination('.desktop-nav a[href="#download"]');
+    await waitForDestination("download");
+  }
   // Same-page navigation preserves history, repeated activation and keyboard continuation.
   await page.goto(base, { waitUntil: "networkidle0" });
   await setup(1280, 720, "light");
-  await page.click('.desktop-nav a[href="#product"]');
-  await page.click('.desktop-nav a[href="#download"]');
+  await clickDestination('.desktop-nav a[href="#product"]');
+  await waitForDestination("product");
+  await returnToDownloadLink();
   await page.goBack();
-  await page.waitForFunction(
-    () => location.hash === "#product" && document.activeElement.id === "product",
-  );
+  await waitForDestination("product");
   await page.goForward();
-  await page.waitForFunction(
-    () => location.hash === "#download" && document.activeElement.id === "download",
-  );
-  await page.click('.desktop-nav a[href="#download"]');
+  await waitForDestination("download");
+  await returnToDownloadLink();
   await page.keyboard.press("Tab");
   assert.equal(
     await page.evaluate(() => document.activeElement.href),

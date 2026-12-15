@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.11.2",
+  "contractVersion": "1.11.3",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -634,7 +634,7 @@
         "23 sizes including all contract classes and breakpoint neighbours; light/dark × 16/32px root font; compact menu open/closed"
       ],
       "evidence": [
-        "docs/air/validation.md \u2014 shared reference checkpoints",
+        "docs/air/validation.md — shared reference checkpoints",
         "docs/air/components.html",
         "docs/air/evidence/website-air-2026-10-19.json",
         "docs/air/evidence/website-air-checks-2026-10-19.log",
