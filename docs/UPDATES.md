@@ -1,6 +1,6 @@
 # Signed app updates
 
-CloakDrop embeds **Sparkle 2.10.1**, pinned in `apps/macos/project.yml`.
+CloakDrop embeds **Sparkle 2.11.2**, pinned in `apps/macos/project.yml`.
 The host owns the updater; the headless package does not depend on Sparkle.
 
 See the [Mac release workflow](MAC-RELEASE.md) for the Air installer and Developer ID export.
@@ -79,7 +79,7 @@ python3 scripts/sparkle-release.py apps/macos/build/Verify/Build/Products/Releas
 ```
 
 Optionally pass `--notes release-notes.md` (or `.txt`). `--sparkle-bin` selects another official
-2.10.1 tool directory. Output is exclusive: an existing directory is never overwritten.
+2.11.2 tool directory. Output is exclusive: an existing directory is never overwritten.
 The script verifies the code signature, feed URL, public key, Release entitlements and increasing
 build number; creates a ZIP; signs the archive and appcast; verifies both signatures; and writes
 checksums. Existing published feed items are retained. Delta generation is disabled until there
@@ -100,7 +100,7 @@ Publication is separate from preparation; neither script silently uploads or dep
 - [Sparkle setup and signing](https://sparkle-project.org/documentation/)
 - [Sandbox services and code signing](https://sparkle-project.org/documentation/sandboxing/)
 - [Update preferences and verification settings](https://sparkle-project.org/documentation/customization/)
-- [Sparkle 2.10.1 release](https://github.com/sparkle-project/Sparkle/releases/tag/2.10.1)
+- [Sparkle 2.11.2 release](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.2)
 
 ## Ongoing checks
 
