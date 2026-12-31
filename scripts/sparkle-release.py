@@ -47,7 +47,7 @@ def main():
     parser.add_argument("app", type=Path, help="Verified Release .app (ad-hoc is supported)")
     parser.add_argument("--tag", required=True, help="GitHub Releases tag to host the ZIP")
     parser.add_argument("--output", required=True, type=Path, help="New directory; existing output is never overwritten")
-    parser.add_argument("--sparkle-bin", type=Path, help="Sparkle 2.10.1 bin directory; defaults to the resolved Xcode artifact")
+    parser.add_argument("--sparkle-bin", type=Path, help="Sparkle 2.11.2 bin directory; defaults to the resolved Xcode artifact")
     parser.add_argument("--notes", type=Path, help="Optional plain-text or Markdown release notes, embedded in the signed feed")
     args = parser.parse_args()
     # Identify the repository by its project, so renamed standalone checkouts work too.

@@ -11,7 +11,7 @@ scripts/fetch-ytdlp.sh
 ```
 
 The [fetch script](../../scripts/fetch-ytdlp.sh) is the source of truth for the version, official
-release URL, and SHA-256. It currently vendors **yt-dlp 2026.12.06** from `yt-dlp_macos.zip`.
+release URL, and SHA-256. It currently vendors **yt-dlp 2026.12.12** from `yt-dlp_macos.zip`.
 The resulting executable, `_internal/` runtime, and `build/` cache are git-ignored.
 
 ## Runtime and isolation
